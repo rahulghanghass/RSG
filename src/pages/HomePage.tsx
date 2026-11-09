@@ -21,11 +21,11 @@ import SiteFooter from '../components/SiteFooter'
 import SiteHeader from '../components/SiteHeader'
 import { ButtonLink, Container, SectionHeading } from '../components/ui'
 import { demos, moreBusinessTypes } from '../content/demos'
-import { phoneHref, pricing, site, smsHref } from '../content/site'
+import { phoneHref, site, smsHref } from '../content/site'
 
 /* ---------------------------------------------------------------
  * All the words on your home page live in this file.
- * Business name, phone, prices etc. come from src/content/site.ts.
+ * Business name, phone, email etc. come from src/content/site.ts.
  * --------------------------------------------------------------- */
 
 export default function HomePage() {
@@ -48,7 +48,6 @@ export default function HomePage() {
         <Examples />
         <HowItWorks />
         <Included />
-        <Pricing />
         <About />
         <Faq />
         <Contact />
@@ -72,18 +71,18 @@ function Hero() {
           </h1>
           <p className="mt-6 max-w-xl text-lg text-muted-foreground sm:text-xl">
             I build simple, good-looking websites for barber shops, laundromats, tailors, corner markets — every
-            kind of local shop. <strong className="text-foreground">See a free sample of your own site before you pay a cent.</strong>
+            kind of local shop. <strong className="text-foreground">See a sample of your own site before you decide.</strong>
           </p>
           <div className="mt-8 flex flex-col gap-3 sm:flex-row">
             <ButtonLink to="/#contact" variant="accent">
-              Get my free sample <ArrowRight className="size-5" aria-hidden="true" />
+              Get my sample site <ArrowRight className="size-5" aria-hidden="true" />
             </ButtonLink>
             <ButtonLink to="/#examples" variant="outline">
               See example sites
             </ButtonLink>
           </div>
           <ul className="mt-8 grid gap-2 text-foreground sm:grid-cols-3">
-            {['Free sample first', 'Plain, upfront prices', 'One person you can call'].map((t) => (
+            {['See it first', 'No tech talk', 'One person you can call'].map((t) => (
               <li key={t} className="flex items-center gap-2 font-medium">
                 <Check className="size-5 shrink-0 text-primary" aria-hidden="true" /> {t}
               </li>
@@ -115,7 +114,7 @@ function Problem() {
         <SectionHeading
           eyebrow="Why it matters"
           title="Your next customer is on their phone right now, deciding where to go."
-          intro="They look up a few shops, check the hours and prices, and pick one. If they can't find yours, or can't tell if you're open, they go with the shop that makes it easy."
+          intro="They look up a few shops, check the hours and reviews, and pick one. If they can't find yours, or can't tell if you're open, they go with the shop that makes it easy."
         />
         <div className="mt-12 grid gap-6 md:grid-cols-3">
           {stats.map(({ value, text, icon: Icon }) => (
@@ -204,13 +203,13 @@ const steps = [
     icon: MessageSquareText,
   },
   {
-    title: 'I build a free sample',
+    title: 'I build a sample',
     text: 'In a few days you get a link to a real sample of your site, with your name, your services, your hours.',
     icon: Sparkles,
   },
   {
     title: 'You decide',
-    text: "Like it? We finish it and put it online. Don't like it? You owe nothing. No hard feelings.",
+    text: "Like it? We finish it and put it online. Don't like it? No pressure and no hard feelings.",
     icon: Handshake,
   },
 ]
@@ -221,8 +220,8 @@ function HowItWorks() {
       <Container>
         <SectionHeading
           eyebrow="How it works"
-          title="You see it before you pay for it."
-          intro="No contracts to sign up front, no tech talk. You run your shop. I handle the website."
+          title="You see it before you decide."
+          intro="No tech talk. You run your shop. I handle the website."
           center
         />
         <ol className="mt-12 grid gap-6 md:grid-cols-3">
@@ -239,7 +238,7 @@ function HowItWorks() {
         </ol>
         <div className="mt-10 text-center">
           <ButtonLink to="/#contact" variant="accent">
-            Start with a free sample
+            Start with a sample site
           </ButtonLink>
         </div>
       </Container>
@@ -254,7 +253,7 @@ const included = [
   { title: 'Your hours, up front', text: 'Shows if you are open today, so nobody shows up to a locked door.', icon: Clock },
   { title: 'Found on Google', text: 'I connect your site to your Google listing and set it up right.', icon: Search },
   { title: 'Loads fast', text: "People leave slow sites. Yours won't be one of them.", icon: Zap },
-  { title: 'Changes? Just text me', text: 'New prices or holiday hours? Send me a text and it is done.', icon: MessageSquareText },
+  { title: 'Changes? Just text me', text: 'New services or holiday hours? Send me a text and it is done.', icon: MessageSquareText },
 ]
 
 function Included() {
@@ -280,72 +279,7 @@ function Included() {
   )
 }
 
-/* ---------- 6. Pricing ---------- */
-const money = (n: number) => `$${n.toLocaleString('en-US')}`
-
-function Pricing() {
-  return (
-    <section id="pricing" className="py-16 md:py-24">
-      <Container>
-        <SectionHeading
-          eyebrow="Pricing"
-          title="Simple prices. No surprises."
-          intro={
-            <>
-              One price to build it, then {money(pricing.carePlan.price)} {pricing.carePlan.label} to keep it online,
-              safe, and up to date. Pay half to start and half when you're happy with it.
-            </>
-          }
-          center
-        />
-        <div className="mt-12 grid items-stretch gap-6 lg:grid-cols-3">
-          {pricing.packages.map((p) => (
-            <div
-              key={p.name}
-              className={`relative flex flex-col rounded-2xl border bg-card p-7 ${
-                p.highlight ? 'border-2 border-primary shadow-xl' : 'border-border'
-              }`}
-            >
-              {p.highlight && (
-                <span className="absolute -top-3.5 left-7 rounded-full bg-primary px-3 py-1 text-sm font-semibold text-on-primary">
-                  Most popular
-                </span>
-              )}
-              <h3 className="text-2xl font-bold">{p.name}</h3>
-              <p className="mt-1 text-muted-foreground">{p.bestFor}</p>
-              <p className="mt-6">
-                <span className="font-heading text-5xl font-bold">{money(p.price)}</span>
-                <span className="ml-2 text-muted-foreground">one time</span>
-              </p>
-              <p className="mt-1 text-sm text-muted-foreground">
-                + {money(pricing.carePlan.price)} {pricing.carePlan.label} care plan
-              </p>
-              <ul className="mt-6 flex-1 space-y-3">
-                {p.features.map((f) => (
-                  <li key={f} className="flex gap-3">
-                    <Check className="mt-0.5 size-5 shrink-0 text-primary" aria-hidden="true" /> {f}
-                  </li>
-                ))}
-              </ul>
-              <ButtonLink to="/#contact" variant={p.highlight ? 'accent' : 'outline'} className="mt-8">
-                Start with a free sample
-              </ButtonLink>
-            </div>
-          ))}
-        </div>
-        <div className="mx-auto mt-10 max-w-3xl rounded-2xl bg-muted p-6 text-center">
-          <h3 className="text-lg font-bold">The {money(pricing.carePlan.price)}/month care plan covers:</h3>
-          <p className="mt-2 text-muted-foreground">
-            Hosting (keeping your site online), your web address renewal, security updates, and small changes like new
-            prices, hours, or photos. Cancel any time. Your site and your web address stay yours.
-          </p>
-        </div>
-      </Container>
-    </section>
-  )
-}
-
-/* ---------- 7. About ---------- */
+/* ---------- 6. About ---------- */
 function About() {
   const initials = site.ownerName.slice(0, 1).toUpperCase()
   return (
@@ -381,41 +315,33 @@ function About() {
               have my cell number, and I answer it.
             </p>
           </div>
-          <div className="mt-8 rounded-2xl border-2 border-dashed border-primary bg-card p-6">
-            <h3 className="text-xl font-bold text-foreground">Founding client offer</h3>
-            <p className="mt-2 text-muted-foreground">
-              I'm building my list of local clients. The first 10 shops that sign up get{' '}
-              <strong className="text-foreground">3 months of the care plan free</strong>. All I ask in return is an
-              honest Google review once your site is live.
-            </p>
-          </div>
         </div>
       </Container>
     </section>
   )
 }
 
-/* ---------- 8. FAQ ---------- */
+/* ---------- 7. FAQ ---------- */
 const faqs: { q: string; a: string }[] = [
   {
     q: 'I already have a Facebook page and a Google listing. Do I really need a website?',
-    a: "Those are great, and I'll link them all together. But a website is the one place you control: your prices, your photos, your hours, no ads from other shops next to yours. It also helps you show up higher on Google.",
+    a: "Those are great, and I'll link them all together. But a website is the one place you control: your services, your photos, your hours, no ads from other shops next to yours. It also helps you show up higher on Google.",
   },
   {
     q: "I'm not good with computers. Is that a problem?",
     a: "Not at all. You don't have to touch anything technical. You tell me what you want, and I do the rest. When something needs changing later, just text me.",
   },
   {
-    q: "What if I don't like the free sample?",
-    a: "Then you don't pay anything. I'd rather you only pay for something you're proud to show customers.",
+    q: "What if I don't like the sample?",
+    a: "Then we stop there, no pressure. I only want to build something you're proud to show customers.",
   },
   {
     q: 'How long does it take?',
-    a: "You'll see your free sample within a few days. Most sites are finished and online in 1 to 3 weeks, depending on the package.",
+    a: "You'll see your sample within a few days. Most sites are finished and online in 1 to 3 weeks, depending on how many pages you need.",
   },
   {
-    q: 'Do I have to pay every month?',
-    a: `The ${money(pricing.carePlan.price)}/month care plan keeps your site online and up to date — every website needs hosting somewhere. You can cancel any time, and you keep your site and your web address.`,
+    q: 'Who keeps the site running after it goes live?',
+    a: 'I do. I keep it online, safe, and up to date, and I make small changes like new hours or photos whenever you need them.',
   },
   {
     q: 'Who owns the website?',
@@ -423,7 +349,7 @@ const faqs: { q: string; a: string }[] = [
   },
   {
     q: 'Can my site be in Spanish or another language?',
-    a: 'Yes. The Busy Shop package includes a second language, and I can add one to the other packages too.',
+    a: 'Yes. I can build your site in English plus a second language, so more of your customers can read it.',
   },
   {
     q: 'What do you need from me?',
@@ -455,16 +381,16 @@ function Faq() {
   )
 }
 
-/* ---------- 9. Contact ---------- */
+/* ---------- 8. Contact ---------- */
 function Contact() {
   return (
     <section id="contact" className="bg-background py-16 md:py-24">
       <Container className="grid gap-10 lg:grid-cols-[1fr_1.4fr]">
         <div>
           <SectionHeading
-            eyebrow="Free sample"
+            eyebrow="Get your sample"
             title="Let's see what your site could look like."
-            intro="Tell me a little about your business. I'll build a free sample and send you the link. No cost, no pressure."
+            intro="Tell me a little about your business. I'll build a sample of your site and send you the link. No pressure."
           />
           <div className="mt-8 space-y-3">
             <p className="font-semibold">Rather talk? Call or text me:</p>

@@ -7,7 +7,6 @@ import { ButtonLink, Container } from './ui'
 const links = [
   { to: '/#examples', label: 'Examples' },
   { to: '/#how-it-works', label: 'How it works' },
-  { to: '/#pricing', label: 'Pricing' },
   { to: '/#faq', label: 'Questions' },
 ]
 
@@ -41,7 +40,7 @@ export default function SiteHeader() {
             </Link>
           ))}
           <ButtonLink to="/#contact" variant="accent" className="ml-3 min-h-11 px-5 py-2">
-            Get a free sample
+            Get a sample site
           </ButtonLink>
         </nav>
 
@@ -80,7 +79,7 @@ export default function SiteHeader() {
               </Link>
             ))}
             <ButtonLink to="/#contact" variant="accent" className="mt-2" onClick={() => setOpen(false)}>
-              Get a free sample
+              Get a sample site
             </ButtonLink>
           </Container>
         </nav>

@@ -442,7 +442,7 @@ function NextSamples({ current }: { current: string }) {
           to="/#contact"
           className="mt-8 inline-flex min-h-12 items-center rounded-lg bg-accent px-6 font-heading font-semibold text-on-accent hover:bg-accent-hover"
         >
-          Get a free sample for your shop
+          Get a sample site for your shop
         </Link>
       </div>
     </section>

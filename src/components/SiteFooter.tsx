@@ -25,7 +25,6 @@ export default function SiteFooter() {
         <nav aria-label="Footer" className="flex flex-col gap-1">
           <p className="font-heading font-semibold">On this site</p>
           <Link to="/#examples" className="py-1 hover:underline">Examples</Link>
-          <Link to="/#pricing" className="py-1 hover:underline">Pricing</Link>
           <Link to="/#faq" className="py-1 hover:underline">Questions</Link>
           <Link to="/#contact" className="py-1 hover:underline">Contact</Link>
         </nav>
