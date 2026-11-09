@@ -26,6 +26,11 @@ export const site = {
 
   // How fast you reply — keep it a promise you can keep
   replyTime: "same day",
+
+  // Contact form key from https://web3forms.com (free). Enter info@rsg-enterprise.com
+  // there, copy the "Access Key" they email you, and paste it between the quotes.
+  // Until then, the form opens the visitor's email app instead.
+  formAccessKey: "",
 } as const
 
 /** Your packages. Change the prices any time. */

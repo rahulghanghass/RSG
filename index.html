@@ -19,18 +19,6 @@
     />
   </head>
   <body>
-    <!--
-      Netlify reads this hidden form when you publish, so the real contact
-      form on the page can send messages to your email. Don't delete it.
-    -->
-    <form name="contact" data-netlify="true" netlify-honeypot="bot-field" hidden>
-      <input type="text" name="name" />
-      <input type="text" name="business" />
-      <input type="tel" name="phone" />
-      <input type="email" name="email" />
-      <textarea name="message"></textarea>
-      <input type="text" name="bot-field" />
-    </form>
     <div id="root"></div>
     <script type="module" src="/src/main.tsx"></script>
   </body>

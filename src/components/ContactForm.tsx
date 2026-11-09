@@ -8,23 +8,48 @@ const field =
   'mt-1.5 block w-full rounded-lg border border-input bg-card px-4 py-3 text-base text-foreground placeholder:text-muted-foreground focus:border-primary'
 
 /**
- * Sends to Netlify Forms (free, no setup). Messages show up in your Netlify
- * dashboard and get emailed to you. Only works once the site is live on Netlify.
+ * Sends messages to your email through Web3Forms (free, works on Cloudflare Pages).
+ * Set `formAccessKey` in src/content/site.ts. Without a key, the form opens the
+ * visitor's email app with their message filled in, so nothing is lost.
  */
 export default function ContactForm() {
   const [status, setStatus] = useState<Status>('idle')
 
   async function handleSubmit(e: FormEvent<HTMLFormElement>) {
     e.preventDefault()
+    const data = Object.fromEntries(new FormData(e.currentTarget)) as Record<string, string>
+    if (data.botcheck) return // spam bot filled the hidden field
+
+    if (!site.formAccessKey) {
+      const body = [
+        `Name: ${data.name}`,
+        `Business: ${data.business}`,
+        `Phone: ${data.phone}`,
+        `Email: ${data.email}`,
+        '',
+        data.message,
+      ].join('\n')
+      window.location.href = `mailto:${site.email}?subject=${encodeURIComponent(
+        `Free sample request: ${data.business}`,
+      )}&body=${encodeURIComponent(body)}`
+      return
+    }
+
     setStatus('sending')
-    const data = new FormData(e.currentTarget)
     try {
-      const res = await fetch('/', {
+      const res = await fetch('https://api.web3forms.com/submit', {
         method: 'POST',
-        headers: { 'Content-Type': 'application/x-www-form-urlencoded' },
-        body: new URLSearchParams(data as unknown as Record<string, string>).toString(),
+        headers: { 'Content-Type': 'application/json', Accept: 'application/json' },
+        body: JSON.stringify({
+          access_key: site.formAccessKey,
+          subject: `Free sample request: ${data.business}`,
+          from_name: `${site.businessName} website`,
+          replyto: data.email,
+          ...data,
+        }),
       })
-      if (!res.ok) throw new Error(String(res.status))
+      const json = await res.json()
+      if (!res.ok || !json.success) throw new Error(json.message ?? String(res.status))
       setStatus('sent')
     } catch {
       setStatus('error')
@@ -48,18 +73,8 @@ export default function ContactForm() {
   }
 
   return (
-    <form
-      name="contact"
-      method="POST"
-      onSubmit={handleSubmit}
-      className="rounded-2xl border border-border bg-card p-6 shadow-sm sm:p-8"
-    >
-      <input type="hidden" name="form-name" value="contact" />
-      <p hidden>
-        <label>
-          Leave this empty: <input name="bot-field" />
-        </label>
-      </p>
+    <form onSubmit={handleSubmit} className="rounded-2xl border border-border bg-card p-6 shadow-sm sm:p-8">
+      <input type="checkbox" name="botcheck" tabIndex={-1} autoComplete="off" className="hidden" aria-hidden="true" />
 
       <div className="grid gap-5 sm:grid-cols-2">
         <label className="block font-medium">
