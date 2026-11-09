@@ -8,7 +8,7 @@
 
 export const site = {
   // Your business name (shows in the top bar, footer, and browser tab)
-  businessName: "Corner Shop Websites",
+  businessName: "RSG Enterprise",
 
   // Your first name — people hire a person, not a logo
   ownerName: "Rahul",
@@ -17,8 +17,8 @@ export const site = {
   city: "Your City",
 
   // How people reach you. Phone is shown as written; the dial link uses digits only.
-  phone: "(555) 555-0123",
-  email: "hello@example.com",
+  phone: "(443) 584-6062",
+  email: "info@rsg-enterprise.com",
 
   // Optional: link to a photo of you in the /public folder, e.g. "/me.jpg".
   // Leave as "" to show your initials instead.
