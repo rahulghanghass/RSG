@@ -58,7 +58,7 @@ Then open the link it prints (usually http://localhost:5173). Changes show up as
 4. Turn on the contact form: in Netlify, open your site → **Forms** → **Enable form detection**. Then drag the `dist` folder in again: **Deploys** → drag it onto the deploy area. Messages people send will appear under **Forms**, and Netlify can email them to you (**Forms → Form notifications**).
 5. Fill in the form on your live site once to test it.
 
-**Your own web address** (like `cornershopwebsites.com`, about $12 to $20 a year): in Netlify, go to **Domain management → Add a domain** and buy it there. Netlify sets everything up for you.
+**Your own web address** (`rsg-enterprise.com`): in Netlify, go to **Domain management → Add a domain**, type `rsg-enterprise.com`, and follow the steps. Netlify shows you the settings to copy into the account where you bought the domain (GoDaddy, Namecheap, etc.). Leave your email settings (the "MX" records) alone so `info@rsg-enterprise.com` keeps working.
 
 **Updating later:** edit the file, run `npm run build`, and drag `dist` in again.
 
