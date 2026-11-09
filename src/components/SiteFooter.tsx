@@ -10,7 +10,7 @@ export default function SiteFooter() {
         <div className="max-w-sm">
           <Logo />
           <p className="mt-3 text-muted-foreground">
-            Websites for the local shops that keep {site.city} running.
+            Websites for the local shops that keep neighborhoods running.
           </p>
         </div>
         <div className="flex flex-col gap-1">

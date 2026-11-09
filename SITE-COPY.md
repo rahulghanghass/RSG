@@ -1,15 +1,15 @@
 # Site copy (for pasting into any website builder)
 
-Swap the [brackets]. Prices match the defaults in `src/content/site.ts`.
+Business details are filled in. Prices match the defaults in `src/content/site.ts`.
 The sample-site text (8 shops) is in `src/content/demos.ts`. Every piece of it is plain sentences in quotes.
 
 ---
 
 ## Top bar
-[Business Name] · Examples · How it works · Pricing · Questions · **Get a free sample** (button)
+RSG Enterprise · Examples · How it works · Pricing · Questions · **Get a free sample** (button)
 
 ## Hero
-*Small label:* Websites for local businesses in [City]
+*Small label:* Websites for local businesses
 
 # A website that brings customers through your door.
 
@@ -43,7 +43,7 @@ Each one is a full working sample, built for a different kind of local business.
 
 **Don't see your kind of business? I build for these too:** Restaurants & cafés · Florists · Gyms & studios · Cleaning services · Dry cleaners · Phone repair · Daycares · Plumbers & electricians · Retail & gift shops · Shoe repair · Tutoring centers · Food trucks
 
-If you serve customers in [City], I can build you a site. These examples use made-up shop names so you can picture your own.
+If you serve customers in your neighborhood, I can build you a site. These examples use made-up shop names so you can picture your own.
 
 ## How it works
 ## You see it before you pay for it.
@@ -79,8 +79,8 @@ Everything in Main Street · Online booking or order-ahead form · Specials or m
 
 ## About
 *Who you'll work with*
-## Hi, I'm [Your Name].
-I build websites for the local shops in [City] — the barber you've gone to for years, the laundromat down the street, the tailor who fixes everything. Great businesses that are too often hard to find online.
+## Hi, I'm Rahul.
+I build websites for neighborhood shops — the barber you've gone to for years, the laundromat down the street, the tailor who fixes everything. Great businesses that are too often hard to find online.
 
 When you work with me, you deal with me. Not a call center, not a different person every time. You'll have my cell number, and I answer it.
 
@@ -119,8 +119,8 @@ Tell me a little about your business. I'll build a free sample and send you the 
 Form fields: Your name · Business name · Phone · Email · What kind of business? Anything you'd like on your site? (optional)
 Button: **Send — get my free sample**. *No cost, no pressure. I'll reply same day.*
 
-Rather talk? Call or text me: [phone] · Or email [email]
+Rather talk? Call or text me: (443) 584-6062 · Or email info@rsg-enterprise.com
 
 ## Footer
-[Business Name]: Websites for the local shops that keep [City] running.
-© [Year] [Business Name]. The example sites show made-up businesses.
+RSG Enterprise: Websites for the local shops that keep neighborhoods running.
+© [Year] RSG Enterprise. The example sites show made-up businesses.
