@@ -1,0 +1,65 @@
+@import "tailwindcss";
+
+/*
+ * Design tokens — from UI UX Pro Max (design-system/local-web-studio/MASTER.md).
+ * Change: primary (#059669 -> #047857) and accent (#EA580C -> #C2410C) are one
+ * shade darker than the skill's suggestion so white button text passes 4.5:1.
+ * The sample sites use their own skill palettes: see design-system/.../pages/examples.md.
+ */
+@theme {
+  --font-heading: "Poppins", ui-sans-serif, system-ui, sans-serif;
+  --font-body: "Open Sans", ui-sans-serif, system-ui, sans-serif;
+
+  --color-primary: #047857;
+  --color-primary-hover: #065f46;
+  --color-on-primary: #ffffff;
+  --color-secondary: #10b981;
+  --color-accent: #c2410c;
+  --color-accent-hover: #9a3412;
+  --color-on-accent: #ffffff;
+  --color-background: #ecfdf5;
+  --color-foreground: #064e3b;
+  --color-card: #ffffff;
+  --color-muted: #e8f1f3;
+  --color-muted-foreground: #475569;
+  --color-border: #a7f3d0;
+  --color-input: #6b8f80;
+  --color-destructive: #dc2626;
+  --color-ring: #059669;
+}
+
+@layer base {
+  html {
+    scroll-behavior: smooth;
+    scroll-padding-top: 5rem; /* keep the sticky header from covering anchored sections */
+  }
+  @media (prefers-reduced-motion: reduce) {
+    html {
+      scroll-behavior: auto;
+    }
+    *,
+    *::before,
+    *::after {
+      transition-duration: 0.01ms !important;
+      animation-duration: 0.01ms !important;
+    }
+  }
+  body {
+    @apply bg-card font-body text-base leading-relaxed text-foreground antialiased;
+  }
+  h1,
+  h2,
+  h3,
+  h4 {
+    @apply font-heading text-balance;
+  }
+  :focus-visible {
+    outline: 3px solid var(--color-ring);
+    outline-offset: 2px;
+  }
+  button,
+  summary,
+  [role="button"] {
+    cursor: pointer;
+  }
+}
