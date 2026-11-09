@@ -50,17 +50,28 @@ Then open the link it prints (usually http://localhost:5173). Changes show up as
 
 ---
 
-## 3. Put it online for free (Netlify, about 10 minutes)
+## 3. Put it online (Cloudflare Pages + GitHub, free)
 
-1. In the terminal, run `npm run build`. This creates a folder called `dist`.
-2. Go to **https://app.netlify.com/drop** and sign up for free. Use your business email so form messages go there.
-3. Drag the **`dist`** folder onto the page. Your site is live in seconds at an address like `something.netlify.app`.
-4. Turn on the contact form: in Netlify, open your site → **Forms** → **Enable form detection**. Then drag the `dist` folder in again: **Deploys** → drag it onto the deploy area. Messages people send will appear under **Forms**, and Netlify can email them to you (**Forms → Form notifications**).
-5. Fill in the form on your live site once to test it.
+The code lives at https://github.com/rahulghanghass/RSG.
 
-**Your own web address** (`rsg-enterprise.com`): in Netlify, go to **Domain management → Add a domain**, type `rsg-enterprise.com`, and follow the steps. Netlify shows you the settings to copy into the account where you bought the domain (GoDaddy, Namecheap, etc.). Leave your email settings (the "MX" records) alone so `info@rsg-enterprise.com` keeps working.
+1. In Cloudflare, go to **Workers & Pages → Create → Pages → Connect to Git**, and pick the **RSG** repo.
+2. Use these build settings:
+   - **Framework preset:** Vite (or "None")
+   - **Build command:** `npm run build`
+   - **Build output directory:** `dist`
+3. Click **Save and Deploy**. Your site is live at an address like `rsg.pages.dev`.
+4. **Your own web address:** open the project → **Custom domains → Set up a custom domain** → type `rsg-enterprise.com`, then repeat for `www.rsg-enterprise.com`. If the domain is already in your Cloudflare account, it's set up for you. Don't touch your email ("MX") records, so `info@rsg-enterprise.com` keeps working.
 
-**Updating later:** edit the file, run `npm run build`, and drag `dist` in again.
+**Updating later:** every change pushed to GitHub goes live by itself in about a minute.
+
+### Turn on the contact form (5 minutes)
+1. Go to **https://web3forms.com**, enter `info@rsg-enterprise.com`, and get your free **Access Key** by email.
+2. Paste it into `src/content/site.ts` → `formAccessKey: "paste-key-here"`, then push to GitHub.
+3. Send yourself a test message from the live site.
+
+Until you add the key, the form still works: it opens the visitor's email app with their message ready to send to you.
+
+Links like `/examples/barber-shop` work on Cloudflare without extra settings, because the site has no `404.html` file. Don't add one.
 
 ---
 
