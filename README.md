@@ -27,8 +27,6 @@ The site doesn't name a city or area anywhere.
 | What | Where |
 |---|---|
 | Your photo | Put a square photo named `me.jpg` in the `public` folder, then set `ownerPhoto: "/me.jpg"` in `site.ts`. Until then, your first initial shows. |
-| Prices | `src/content/site.ts` → `pricing` |
-| Founding client offer | `src/pages/HomePage.tsx`: search for "Founding client offer". Change it or delete that box. |
 | How fast you reply | `site.ts` → `replyTime` |
 
 ### Optional

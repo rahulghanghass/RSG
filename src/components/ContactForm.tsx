@@ -8,7 +8,7 @@ const field =
   'mt-1.5 block w-full rounded-lg border border-input bg-card px-4 py-3 text-base text-foreground placeholder:text-muted-foreground focus:border-primary'
 
 /**
- * Sends messages to your email through Web3Forms (free, works on Cloudflare Pages).
+ * Sends messages to your email through Web3Forms (works on Cloudflare Pages).
  * Set `formAccessKey` in src/content/site.ts. Without a key, the form opens the
  * visitor's email app with their message filled in, so nothing is lost.
  */
@@ -30,7 +30,7 @@ export default function ContactForm() {
         data.message,
       ].join('\n')
       window.location.href = `mailto:${site.email}?subject=${encodeURIComponent(
-        `Free sample request: ${data.business}`,
+        `Sample site request: ${data.business}`,
       )}&body=${encodeURIComponent(body)}`
       return
     }
@@ -42,7 +42,7 @@ export default function ContactForm() {
         headers: { 'Content-Type': 'application/json', Accept: 'application/json' },
         body: JSON.stringify({
           access_key: site.formAccessKey,
-          subject: `Free sample request: ${data.business}`,
+          subject: `Sample site request: ${data.business}`,
           from_name: `${site.businessName} website`,
           replyto: data.email,
           ...data,
@@ -125,10 +125,10 @@ export default function ContactForm() {
         className="mt-6 inline-flex min-h-12 w-full items-center justify-center gap-2 rounded-lg bg-accent px-6 py-3 font-heading text-base font-semibold text-on-accent transition-colors duration-200 hover:bg-accent-hover disabled:opacity-70 sm:w-auto"
       >
         {status === 'sending' && <LoaderCircle className="size-5 animate-spin" aria-hidden="true" />}
-        {status === 'sending' ? 'Sending…' : 'Send — get my free sample'}
+        {status === 'sending' ? 'Sending…' : 'Send — get my sample site'}
       </button>
       <p className="mt-3 text-sm text-muted-foreground">
-        No cost, no pressure. I'll reply {site.replyTime}.
+        No pressure. I'll reply {site.replyTime}.
       </p>
     </form>
   )
