@@ -4,7 +4,6 @@ import {
   ChevronDown,
   Clock,
   Handshake,
-  MapPin,
   MessageSquareText,
   Phone,
   Search,
@@ -31,7 +30,7 @@ import { phoneHref, pricing, site, smsHref } from '../content/site'
 
 export default function HomePage() {
   useEffect(() => {
-    document.title = `${site.businessName} | Websites for local businesses in ${site.city}`
+    document.title = `${site.businessName} | Websites for local businesses`
   }, [])
 
   return (
@@ -66,7 +65,7 @@ function Hero() {
       <Container className="grid items-center gap-12 py-16 md:py-24 lg:grid-cols-[1.15fr_1fr]">
         <div>
           <p className="inline-flex items-center gap-2 rounded-full bg-card px-4 py-1.5 text-sm font-semibold text-primary">
-            <MapPin className="size-4" aria-hidden="true" /> Websites for local businesses in {site.city}
+            <Store className="size-4" aria-hidden="true" /> Websites for local businesses
           </p>
           <h1 className="mt-5 text-4xl leading-[1.1] font-bold sm:text-5xl lg:text-6xl">
             A website that brings customers through your door.
@@ -188,8 +187,8 @@ function Examples() {
             ))}
           </ul>
           <p className="mt-4 text-muted-foreground">
-            If you serve customers in {site.city}, I can build you a site. These examples use made-up shop names so you
-            can picture your own.
+            If you serve customers in your neighborhood, I can build you a site. These examples use made-up shop names
+            so you can picture your own.
           </p>
         </div>
       </Container>
@@ -374,7 +373,7 @@ function About() {
           <h2 className="text-3xl leading-tight font-bold sm:text-4xl">Hi, I'm {site.ownerName}.</h2>
           <div className="mt-5 space-y-4 text-lg text-muted-foreground">
             <p>
-              I build websites for the local shops in {site.city} — the barber you've gone to for years, the laundromat
+              I build websites for neighborhood shops — the barber you've gone to for years, the laundromat
               down the street, the tailor who fixes everything. Great businesses that are too often hard to find online.
             </p>
             <p>

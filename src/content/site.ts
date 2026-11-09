@@ -13,9 +13,6 @@ export const site = {
   // Your first name — people hire a person, not a logo
   ownerName: "Rahul",
 
-  // The town or area you serve, e.g. "Boca Raton" or "South Florida"
-  city: "Your City",
-
   // How people reach you. Phone is shown as written; the dial link uses digits only.
   phone: "(443) 584-6062",
   email: "info@rsg-enterprise.com",

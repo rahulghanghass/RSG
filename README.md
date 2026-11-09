@@ -7,19 +7,20 @@ A home page that sells your web design service, plus 8 sample sites for differen
 
 ---
 
-## 1. What to swap in (about 15 minutes)
+## 1. Your details
 
 Open these files in VS Code. Only change the words **inside the quotes**.
 
-### Must do before going live
+### Already filled in
 
-| What | Where |
-|---|---|
-| Business name | `src/content/site.ts` → `businessName` |
-| Your town or area | `src/content/site.ts` → `city` (right now it says "Your City") |
-| Phone number | `src/content/site.ts` → `phone` |
-| Email | `src/content/site.ts` → `email` |
-| Browser tab title for Google | `index.html` → the `<title>` line (put your name and city in it) |
+| What | Current value | Where to change it |
+|---|---|---|
+| Business name | RSG Enterprise | `src/content/site.ts` → `businessName` (and the `<title>` line in `index.html`) |
+| Phone number | (443) 584-6062 | `src/content/site.ts` → `phone` |
+| Email | info@rsg-enterprise.com | `src/content/site.ts` → `email` |
+| Contact form key | Web3Forms key | `src/content/site.ts` → `formAccessKey` |
+
+The site doesn't name a city or area anywhere.
 
 ### Should do
 
