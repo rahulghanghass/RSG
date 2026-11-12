@@ -1,4 +1,5 @@
 @import "tailwindcss";
+@import "./demo-styles.css";
 
 /*
  * Design tokens — from UI UX Pro Max (design-system/local-web-studio/MASTER.md).
@@ -61,5 +62,28 @@
   summary,
   [role="button"] {
     cursor: pointer;
+  }
+}
+
+/*
+ * Glass look for sample sites (UI UX Pro Max "Glassmorphism"): backdrop blur 15px,
+ * translucent white, 1px light border, light-source sheen. Applies to every panel
+ * that uses the sample's surface/background colors inside a .demo-glass page.
+ */
+.demo-glass [class*="bg-[var(--d-surface)]"],
+.demo-glass [class*="bg-[var(--d-bg)]"] {
+  -webkit-backdrop-filter: blur(15px) saturate(140%);
+  backdrop-filter: blur(15px) saturate(140%);
+  background-image: linear-gradient(135deg, rgba(255, 255, 255, 0.1), rgba(255, 255, 255, 0) 55%);
+  box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.18);
+}
+
+/* People who ask their device for less transparency get solid panels instead. */
+@media (prefers-reduced-transparency: reduce) {
+  .demo-glass [class*="bg-[var(--d-surface)]"],
+  .demo-glass [class*="bg-[var(--d-bg)]"] {
+    -webkit-backdrop-filter: none;
+    backdrop-filter: none;
+    background-color: #1a2233 !important;
   }
 }

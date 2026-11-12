@@ -24,6 +24,9 @@ export const site = {
   // How fast you reply — keep it a promise you can keep
   replyTime: "same day",
 
+  // Free trial: how many days a shop owner can use their new website before paying anything
+  trialDays: 5,
+
   // Contact form key from https://web3forms.com. Enter info@rsg-enterprise.com
   // there, copy the "Access Key" they email you, and paste it between the quotes.
   // Until then, the form opens the visitor's email app instead.

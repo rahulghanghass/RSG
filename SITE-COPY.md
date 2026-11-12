@@ -5,17 +5,31 @@ This is every word on the RSG Enterprise home page. The sample-site text (8 shop
 ---
 
 ## Top bar
-RSG Enterprise · Examples · How it works · Questions · **Get a sample site** (button)
+RSG Enterprise · Examples · How it works · Questions · Ask a question (search) · **Try free for 5 days** (button)
 
 ## Hero
 *Small label:* Websites for local businesses
 
 # A website that brings customers through your door.
 
-I build simple, good-looking websites for barber shops, laundromats, tailors, corner markets — every kind of local shop. **See a sample of your own site before you decide.**
+I build simple, good-looking websites for barber shops, laundromats, tailors, corner markets — every kind of local shop. **Try your new website free for 5 days. Nothing upfront.**
 
-Buttons: **Get my sample site** · **See example sites**
-✓ See it first ✓ No tech talk ✓ One person you can call
+Buttons: **Start my free trial** · **See example sites**
+✓ Free for 5 days ✓ Nothing upfront ✓ One person you can call
+
+*Search box:* "Got a question? Skip the scrolling." [Ask me about the business…]
+Try: How does the free trial work? · Haircut price · How long does it take?
+
+## Free trial (right after the hero)
+*Label:* The 5-day free trial
+## Use your new website free for 5 days. Pay nothing upfront.
+I build a working website for your business and hand it over. You try it for 5 days, risk-free. You only keep it if you love it.
+
+- **Built for your shop.** Your name, your services, your hours. A real, working website, not a blank template.
+- **5 full days to try it.** Share the link with customers, open it on your phone, show your family. Use it like it is already yours.
+- **Nothing upfront.** No deposit and nothing to pay to get started. Not the right fit? Just tell me. You will not owe a thing.
+
+Buttons: **Start my free 5-day trial** · **Or call (443) 584-6062**
 
 ## Why it matters
 ## Your next customer is on their phone right now, deciding where to go.
@@ -29,7 +43,7 @@ They look up a few shops, check the hours and reviews, and pick one. If they can
 
 ## Example sites
 ## Pick your kind of shop. See what your site could look like.
-Each one is a full working sample, built for a different kind of local business. Tap one and look at it on your phone — that's how your customers will see it.
+Each one is a full working sample in a completely different design style, built for a different kind of local business. Tap one and look at it on your phone — that's how your customers will see it.
 
 - **Barber shop:** Bookings and walk-ins, with prices people can see before they call.
 - **Laundromat:** Machine prices, hours, and a wash & fold service that sells itself.
@@ -45,14 +59,14 @@ Each one is a full working sample, built for a different kind of local business.
 If you serve customers in your neighborhood, I can build you a site. These examples use made-up shop names so you can picture your own.
 
 ## How it works
-## You see it before you decide.
+## Try it before you pay a thing.
 No tech talk. You run your shop. I handle the website.
 
 1. **We talk for 15 minutes.** By phone, or I'll stop by your shop. Tell me what you do and what customers always ask you.
-2. **I build a sample.** In a few days you get a link to a real sample of your site, with your name, your services, your hours.
-3. **You decide.** Like it? We finish it and put it online. Don't like it? No pressure and no hard feelings.
+2. **I build your website.** In a few days you get a real, working website with your name, your services and your hours. Nothing to pay upfront.
+3. **Use it free for 5 days.** Share it, test it, show it off. Love it? It's yours to keep. Not the right fit? Walk away. No hard feelings.
 
-Button: **Start with a sample site**
+Button: **Start my free trial**
 
 ## Every site includes
 ## Everything a customer needs to pick you.
@@ -77,11 +91,14 @@ Those are great, and I'll link them all together. But a website is the one place
 **I'm not good with computers. Is that a problem?**
 Not at all. You don't have to touch anything technical. You tell me what you want, and I do the rest. When something needs changing later, just text me.
 
-**What if I don't like the sample?**
-Then we stop there, no pressure. I only want to build something you're proud to show customers.
+**Do I have to pay anything upfront?**
+No. There's no deposit and nothing to pay to get started. You use your new website free for 5 days first.
+
+**What if I don't like it?**
+Then just tell me during your 5-day trial, and you won't owe a thing. I only want to build something you're proud to show customers.
 
 **How long does it take?**
-You'll see your sample within a few days. Most sites are finished and online in 1 to 3 weeks, depending on how many pages you need.
+Your website is ready for your free 5-day trial within a few days. Most sites are fully finished in 1 to 3 weeks, depending on how many pages you need.
 
 **Who keeps the site running after it goes live?**
 I do. I keep it online, safe, and up to date, and I make small changes like new hours or photos whenever you need them.
@@ -96,12 +113,12 @@ Yes. I can build your site in English plus a second language, so more of your cu
 About 15 minutes to talk, your logo if you have one, and a few photos of your shop and your work. No photos? I can take some when I stop by.
 
 ## Contact
-*Get your sample*
+*Free 5-day trial*
 ## Let's see what your site could look like.
-Tell me a little about your business. I'll build a sample of your site and send you the link. No pressure.
+Tell me a little about your business. I'll build your website and you can use it free for 5 days. Nothing to pay upfront.
 
 Form fields: Your name · Business name · Phone · Email · What kind of business? Anything you'd like on your site? (optional)
-Button: **Send — get my sample site**. *No pressure. I'll reply same day.*
+Button: **Send — start my free 5-day trial**. *Nothing to pay upfront. I'll reply same day.*
 
 Rather talk? Call or text me: (443) 584-6062 · Or email info@rsg-enterprise.com
 
