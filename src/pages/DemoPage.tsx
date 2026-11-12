@@ -77,6 +77,9 @@ export default function DemoPage() {
   )
 }
 
+/** "a barber shop" / "an auto repair" */
+const withArticle = (w: string) => `${/^[aeiou]/i.test(w) ? 'an' : 'a'} ${w}`
+
 /** Heading font helper — every sample uses its own. */
 const hf = (demo: Demo): CSSProperties => ({
   fontFamily: `"${demo.font}", ui-serif, Georgia, serif`,
@@ -110,7 +113,7 @@ function SampleBanner({ demo }: { demo: Demo }) {
       <details className="group border-t border-white/15" open>
         <summary className="mx-auto flex min-h-11 max-w-6xl list-none items-center gap-2 px-4 text-sm font-semibold sm:px-6 lg:px-8 [&::-webkit-details-marker]:hidden">
           <Lightbulb className="size-4 text-secondary" aria-hidden="true" />
-          Why this site works for a {demo.type.toLowerCase()}
+          Why this site works for {withArticle(demo.type.toLowerCase())}
           <ChevronDown className="size-4 transition-transform duration-200 group-open:rotate-180" aria-hidden="true" />
         </summary>
         <ul className="mx-auto grid max-w-6xl gap-2 px-4 pb-4 text-sm sm:px-6 md:grid-cols-3 lg:px-8">
