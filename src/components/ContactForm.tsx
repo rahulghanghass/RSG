@@ -30,7 +30,7 @@ export default function ContactForm() {
         data.message,
       ].join('\n')
       window.location.href = `mailto:${site.email}?subject=${encodeURIComponent(
-        `Sample site request: ${data.business}`,
+        `Free trial request: ${data.business}`,
       )}&body=${encodeURIComponent(body)}`
       return
     }
@@ -42,7 +42,7 @@ export default function ContactForm() {
         headers: { 'Content-Type': 'application/json', Accept: 'application/json' },
         body: JSON.stringify({
           access_key: site.formAccessKey,
-          subject: `Sample site request: ${data.business}`,
+          subject: `Free trial request: ${data.business}`,
           from_name: `${site.businessName} website`,
           replyto: data.email,
           ...data,
@@ -125,10 +125,10 @@ export default function ContactForm() {
         className="mt-6 inline-flex min-h-12 w-full items-center justify-center gap-2 rounded-lg bg-accent px-6 py-3 font-heading text-base font-semibold text-on-accent transition-colors duration-200 hover:bg-accent-hover disabled:opacity-70 sm:w-auto"
       >
         {status === 'sending' && <LoaderCircle className="size-5 animate-spin" aria-hidden="true" />}
-        {status === 'sending' ? 'Sending…' : 'Send — get my sample site'}
+        {status === 'sending' ? 'Sending…' : `Send — start my free ${site.trialDays}-day trial`}
       </button>
       <p className="mt-3 text-sm text-muted-foreground">
-        No pressure. I'll reply {site.replyTime}.
+        Nothing to pay upfront. I'll reply {site.replyTime}.
       </p>
     </form>
   )

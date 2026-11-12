@@ -14,6 +14,18 @@ export type Demo = {
   name: string
   icon: LucideIcon
   layout: "split" | "centered" | "banner"
+  /** Visual style from UI UX Pro Max (styles.csv "Style ID"). Each sample uses a different one. */
+  style:
+    | "vintage-analog-retro-film"
+    | "neubrutalism"
+    | "exaggerated-minimalism"
+    | "organic-biophilic"
+    | "vibrant-and-block-based"
+    | "glassmorphism"
+    | "soft-ui-evolution"
+    | "claymorphism"
+  /** Plain-English name of the style, shown to visitors */
+  styleLabel: string
   /**
    * Fonts and colors come from UI UX Pro Max (`search.py "<business>" --design-system`).
    * `skillSource` records which skill match each sample uses.
@@ -37,6 +49,11 @@ export type Demo = {
     ink: string // primary if it passes 4.5:1 on white, otherwise skill foreground
     line: string // skill: border
   }
+  /**
+   * Optional "Glassmorphism" look from UI UX Pro Max: frosted, see-through panels
+   * (15px blur, 10% white, 1px white border) over a dark background with colored glows.
+   */
+  glass?: { base: string; glowA: string; glowB: string }
   phone: string
   headline: string
   subline: string
@@ -70,15 +87,16 @@ export const demos: Demo[] = [
     type: "Barber shop",
     name: "Sharp Corner Barbers",
     icon: Scissors,
-    layout: "banner",
-    // Skill had no barber palette (closest matches were off-topic), so colors are a dark/gold fallback.
-    skillSource: "Typography: Retro Vintage. Colors: fallback (no barber match in skill data)",
+    layout: "split",
+    style: "vintage-analog-retro-film",
+    styleLabel: "Vintage film",
+    skillSource: "Style: Vintage / Analog Retro Film (faded cream, warm sepia, muted teal, film grain, polaroid frame). Typography: Retro Vintage (Abril Fatface / Merriweather)",
     font: "Abril Fatface",
     fontQuery: "Abril+Fatface",
     headingWeight: 400,
     bodyFont: "Merriweather",
     bodyFontQuery: "Merriweather:wght@400;700",
-    theme: { bg: "#121212", surface: "#1E1E1E", text: "#F5F5F4", muted: "#B8B2AD", primary: "#E7B65C", onPrimary: "#121212", cta: "#E7B65C", onCta: "#121212", ink: "#E7B65C", line: "#3A3A3A" },
+    theme: { bg: "#F5E6C8", surface: "#FBF1DC", text: "#2B1D12", muted: "#5C4632", primary: "#3A6364", onPrimary: "#FFFFFF", cta: "#7A3E1D", onCta: "#FFF5E6", ink: "#7A3E1D", line: "#C9A577" },
     phone: "(555) 010-0101",
     headline: "Clean cuts. No long waits.",
     subline: "Walk in or grab a chair online. Fades, beard trims, and hot towel shaves since 2009.",
@@ -116,13 +134,16 @@ export const demos: Demo[] = [
     type: "Laundromat",
     name: "Bubbles & Spin Laundromat",
     icon: WashingMachine,
-    layout: "centered",
-    skillSource: "Home Services (local service business): Flat Design, Poppins / Open Sans",
-    font: "Poppins",
-    fontQuery: "Poppins:wght@600;700",
-    bodyFont: "Open Sans",
-    bodyFontQuery: "Open+Sans:wght@400;600;700",
-    theme: { bg: "#EFF6FF", surface: "#FFFFFF", text: "#1E3A8A", muted: "#475569", primary: "#1E40AF", onPrimary: "#FFFFFF", cta: "#EA580C", onCta: "#000000", ink: "#1E40AF", line: "#BFDBFE" },
+    layout: "banner",
+    style: "neubrutalism",
+    styleLabel: "Bold & playful (neubrutalism)",
+    skillSource: "Style: Neubrutalism (3px black borders, hard 5px offset shadows, sharp corners, #FFDB58 / #FF6B6B / #4ECDC4, no gradients). Typography: Neubrutalist Bold (Lexend Mega / Public Sans)",
+    font: "Lexend Mega",
+    fontQuery: "Lexend+Mega:wght@700;800",
+    headingWeight: 800,
+    bodyFont: "Public Sans",
+    bodyFontQuery: "Public+Sans:wght@400;600;700;800",
+    theme: { bg: "#FFF8E7", surface: "#FFFFFF", text: "#000000", muted: "#2B2B2B", primary: "#4ECDC4", onPrimary: "#000000", cta: "#FF6B6B", onCta: "#000000", ink: "#000000", line: "#000000" },
     phone: "(555) 010-0102",
     headline: "Clean laundry, done fast.",
     subline: "Big machines, card readers on every washer, free Wi-Fi, and drop-off wash & fold.",
@@ -159,13 +180,16 @@ export const demos: Demo[] = [
     type: "Alterations & tailoring",
     name: "Needle & Thread Alterations",
     icon: Shirt,
-    layout: "split",
-    skillSource: "Luxury/Premium Brand (fashion): premium black + gold, Cormorant / Montserrat",
-    font: "Cormorant",
-    fontQuery: "Cormorant:wght@600;700",
-    bodyFont: "Montserrat",
-    bodyFontQuery: "Montserrat:wght@400;600;700",
-    theme: { bg: "#FAFAF9", surface: "#FFFFFF", text: "#0C0A09", muted: "#475569", primary: "#1C1917", onPrimary: "#FFFFFF", cta: "#A16207", onCta: "#FFFFFF", ink: "#1C1917", line: "#D6D3D1" },
+    layout: "centered",
+    style: "exaggerated-minimalism",
+    styleLabel: "Bold minimal",
+    skillSource: "Style: Exaggerated Minimalism (black & white, one accent, giant 900-weight type, -0.05em tracking, huge whitespace, no decoration). Typography: Luxury Minimalist (Bodoni Moda / Jost)",
+    font: "Bodoni Moda",
+    fontQuery: "Bodoni+Moda:wght@700;900",
+    headingWeight: 900,
+    bodyFont: "Jost",
+    bodyFontQuery: "Jost:wght@400;500;600",
+    theme: { bg: "#FFFFFF", surface: "#FFFFFF", text: "#000000", muted: "#3F3F3F", primary: "#000000", onPrimary: "#FFFFFF", cta: "#A16207", onCta: "#FFFFFF", ink: "#000000", line: "#000000" },
     phone: "(555) 010-0103",
     headline: "Clothes that fit like they were made for you.",
     subline: "Hems, take-ins, zippers, and wedding dresses. Family-run, 25 years on the same block.",
@@ -203,13 +227,15 @@ export const demos: Demo[] = [
     type: "Grocery & corner market",
     name: "Fresh Corner Market",
     icon: ShoppingBasket,
-    layout: "banner",
-    skillSource: "Grocery & Shopping List: Flat Design, fresh green + food amber, Rubik / Nunito Sans",
+    layout: "split",
+    style: "organic-biophilic",
+    styleLabel: "Natural & organic",
+    skillSource: "Style: Organic Biophilic (forest green, earth brown, sky blue, beige; varied 16-24px organic radii, blob shapes, soft natural shadows). Typography: E-commerce (Rubik / Nunito Sans)",
     font: "Rubik",
     fontQuery: "Rubik:wght@600;700",
     bodyFont: "Nunito Sans",
     bodyFontQuery: "Nunito+Sans:wght@400;600;700",
-    theme: { bg: "#ECFDF5", surface: "#FFFFFF", text: "#0F172A", muted: "#475569", primary: "#059669", onPrimary: "#000000", cta: "#D97706", onCta: "#000000", ink: "#0F172A", line: "#E1F2ED" },
+    theme: { bg: "#F5F5DC", surface: "#FFFDF5", text: "#1F2A1B", muted: "#4A4A3A", primary: "#1E7A1E", onPrimary: "#FFFFFF", cta: "#8B4513", onCta: "#FFFFFF", ink: "#1E7A1E", line: "#D8D2B8" },
     phone: "(555) 010-0104",
     headline: "Your neighborhood market.",
     subline: "Fresh produce every morning, a full deli, and the hard-to-find foods from back home.",
@@ -247,12 +273,15 @@ export const demos: Demo[] = [
     name: "Sunrise Bakery",
     icon: Croissant,
     layout: "centered",
-    skillSource: "Bakery/Cafe: Vibrant & Block-based, warm brown + cream, Playfair Display SC / Karla",
-    font: "Playfair Display SC",
-    fontQuery: "Playfair+Display+SC:wght@700",
-    bodyFont: "Karla",
-    bodyFontQuery: "Karla:wght@400;600;700",
-    theme: { bg: "#FEF3C7", surface: "#FFFFFF", text: "#78350F", muted: "#475569", primary: "#92400E", onPrimary: "#FFFFFF", cta: "#92400E", onCta: "#FFFFFF", ink: "#92400E", line: "#FDE68A" },
+    style: "vibrant-and-block-based",
+    styleLabel: "Bright & colorful blocks",
+    skillSource: "Style: Vibrant & Block-based (big color blocks: sunburst, vivid pink, cyan, lime; 48px+ gaps, 32px+ type, moving pattern, bold hover color shift). Typography: Playful Creative (Fredoka / Nunito)",
+    font: "Fredoka",
+    fontQuery: "Fredoka:wght@600;700",
+    headingWeight: 700,
+    bodyFont: "Nunito",
+    bodyFontQuery: "Nunito:wght@400;600;700;800",
+    theme: { bg: "#FFF3D6", surface: "#FFFFFF", text: "#2A0E00", muted: "#4A2A14", primary: "#FF1493", onPrimary: "#1A0010", cta: "#FF1493", onCta: "#1A0010", ink: "#B3006B", line: "#2A0E00" },
     phone: "(555) 010-0105",
     headline: "Baked fresh every morning.",
     subline: "Breads, pastries, and custom cakes made from scratch, right here on Market St.",
@@ -290,13 +319,17 @@ export const demos: Demo[] = [
     name: "Steady Wrench Auto Repair",
     icon: Wrench,
     layout: "split",
-    skillSource: "Automotive: premium dark + action red. Typography: Bold Statement (Bebas Neue / Source Sans 3)",
+    style: "glassmorphism",
+    styleLabel: "Frosted glass",
+    skillSource: "Glassmorphism style (blur 15px, white 10-15%, 1px white/20 border, vibrant background) on the Automotive palette: navy + action red. Typography: Bold Statement (Bebas Neue / Source Sans 3)",
     font: "Bebas Neue",
     fontQuery: "Bebas+Neue",
     headingWeight: 400,
     bodyFont: "Source Sans 3",
     bodyFontQuery: "Source+Sans+3:wght@400;600;700",
-    theme: { bg: "#F8FAFC", surface: "#FFFFFF", text: "#0F172A", muted: "#475569", primary: "#1E293B", onPrimary: "#FFFFFF", cta: "#DC2626", onCta: "#FFFFFF", ink: "#1E293B", line: "#E2E8F0" },
+    // Glass panels sit on a dark navy base, so text is light; prices use a light red (#FCA5A5) for 4.5:1+ contrast.
+    theme: { bg: "rgba(255,255,255,0.06)", surface: "rgba(255,255,255,0.10)", text: "#F8FAFC", muted: "#CBD5E1", primary: "#DC2626", onPrimary: "#FFFFFF", cta: "#DC2626", onCta: "#FFFFFF", ink: "#FCA5A5", line: "rgba(255,255,255,0.20)" },
+    glass: { base: "#0B1220", glowA: "rgba(220,38,38,0.38)", glowB: "rgba(37,99,235,0.32)" },
     phone: "(555) 010-0106",
     headline: "Honest repairs. Fair prices.",
     subline: "Brakes, oil changes, check-engine lights, and AC. We call you before doing any work.",
@@ -334,6 +367,8 @@ export const demos: Demo[] = [
     name: "Glow Hair & Nails",
     icon: Sparkles,
     layout: "centered",
+    style: "soft-ui-evolution",
+    styleLabel: "Soft & elegant",
     skillSource: "Beauty/Spa/Wellness Service: Soft UI Evolution, soft pink + lavender, Playfair Display / Inter",
     font: "Playfair Display",
     fontQuery: "Playfair+Display:wght@600;700",
@@ -378,6 +413,8 @@ export const demos: Demo[] = [
     name: "Happy Paws Grooming",
     icon: PawPrint,
     layout: "split",
+    style: "claymorphism",
+    styleLabel: "Soft clay (claymorphism)",
     skillSource: "Pet Tech: Claymorphism, playful orange + trust blue, Varela Round / Nunito Sans",
     font: "Varela Round",
     fontQuery: "Varela+Round",

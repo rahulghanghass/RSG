@@ -49,7 +49,7 @@ export default function SiteHeader() {
             <Search className="size-4 text-primary" aria-hidden="true" /> Ask a question
           </button>
           <ButtonLink to="/#contact" variant="accent" className="ml-2 min-h-11 px-5 py-2">
-            Get a sample site
+            Try free for {site.trialDays} days
           </ButtonLink>
         </nav>
 
@@ -96,7 +96,7 @@ export default function SiteHeader() {
               </Link>
             ))}
             <ButtonLink to="/#contact" variant="accent" className="mt-2" onClick={() => setOpen(false)}>
-              Get a sample site
+              Try free for {site.trialDays} days
             </ButtonLink>
           </Container>
         </nav>

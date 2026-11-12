@@ -219,7 +219,7 @@ function Suggestions({
 
 /* ---------- The big search bar on the page (opens the pop-up) ---------- */
 export function SearchBar({ hint, className = '' }: { hint?: string; className?: string }) {
-  const examples = ['How long does it take?', 'Haircut price', 'Can customers book online?']
+  const examples = ['How does the free trial work?', 'Haircut price', 'How long does it take?']
   return (
     <div className={className}>
       {hint && <p className="mb-2 font-semibold text-foreground">{hint}</p>}

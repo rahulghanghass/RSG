@@ -44,7 +44,12 @@ export default function DemoPage() {
   return (
     <>
       <SampleBanner demo={demo} />
-      <div style={vars} className="bg-[var(--d-bg)] pb-20 text-[var(--d-text)] md:pb-0">
+      <div
+        style={demo.glass ? { ...vars, background: demo.glass.base } : vars}
+        data-style={demo.style}
+        className={`demo-root relative isolate pb-20 text-[var(--d-text)] md:pb-0 ${demo.glass ? 'demo-glass overflow-hidden' : 'bg-[var(--d-bg)]'}`}
+      >
+        {demo.glass && <GlassGlows glass={demo.glass} />}
         <DemoNav demo={demo} />
         <main>
           <DemoHero demo={demo} />
@@ -54,7 +59,7 @@ export default function DemoPage() {
           <Reviews demo={demo} />
           <Visit demo={demo} />
         </main>
-        <footer className="border-t border-[var(--d-line)] py-8 text-center text-sm text-[var(--d-muted)]">
+        <footer data-part="footer" className="border-t border-[var(--d-line)] py-8 text-center text-sm text-[var(--d-muted)]">
           <p>
             {demo.name} · {demo.address}
           </p>
@@ -84,7 +89,8 @@ function SampleBanner({ demo }: { demo: Demo }) {
     <div className="bg-foreground font-body text-white">
       <div className="mx-auto flex max-w-6xl flex-col gap-3 px-4 py-3 sm:flex-row sm:items-center sm:justify-between sm:px-6 lg:px-8">
         <p className="text-sm sm:text-base">
-          <strong>Sample site</strong> for a made-up {demo.type.toLowerCase()}, built by {site.businessName}.
+          <strong>Sample site</strong> for a made-up {demo.type.toLowerCase()}, built by {site.businessName}.{' '}
+          <span className="text-white/75">Design style: {demo.styleLabel}.</span>
         </p>
         <div className="flex gap-2">
           <Link
@@ -97,7 +103,7 @@ function SampleBanner({ demo }: { demo: Demo }) {
             to="/#contact"
             className="inline-flex min-h-11 items-center rounded-lg bg-accent px-4 text-sm font-semibold text-on-accent hover:bg-accent-hover"
           >
-            I want one like this
+            Try one free for {site.trialDays} days
           </Link>
         </div>
       </div>
@@ -124,6 +130,7 @@ function PrimaryButton({ demo, className = '' }: { demo: Demo; className?: strin
   const Icon = demo.primaryCta.kind === 'directions' ? Navigation : demo.primaryCta.kind === 'call' ? Phone : Clock
   return (
     <a
+      data-part="btn"
       href={demo.primaryCta.kind === 'call' ? `tel:${demo.phone.replace(/\D/g, '')}` : '#d-visit'}
       className={`inline-flex min-h-12 items-center justify-center gap-2 rounded-lg bg-[var(--d-cta)] px-6 font-semibold text-[var(--d-on-cta)] transition-opacity duration-200 hover:opacity-90 ${className}`}
     >
@@ -136,6 +143,7 @@ function DemoNav({ demo }: { demo: Demo }) {
   const Icon = demo.icon
   return (
     <nav
+      data-part="nav"
       aria-label={`${demo.name} sample`}
       className="border-b border-[var(--d-line)] bg-[var(--d-surface)]"
     >
@@ -155,6 +163,7 @@ function DemoNav({ demo }: { demo: Demo }) {
             </a>
           ))}
           <a
+            data-part="btn-alt"
             href={`tel:${demo.phone.replace(/\D/g, '')}`}
             className="ml-2 inline-flex min-h-11 items-center gap-2 rounded-lg border-2 border-[var(--d-ink)] px-4 font-semibold text-[var(--d-ink)]"
           >
@@ -166,12 +175,28 @@ function DemoNav({ demo }: { demo: Demo }) {
   )
 }
 
+/** Soft colored lights behind the frosted panels (the "vibrant background" glass needs). */
+function GlassGlows({ glass }: { glass: NonNullable<Demo['glass']> }) {
+  const blob = 'pointer-events-none absolute -z-10 rounded-full blur-3xl'
+  return (
+    <div aria-hidden="true">
+      <div className={`${blob} -top-32 -left-32 size-[34rem]`} style={{ background: glass.glowA }} />
+      <div className={`${blob} top-[28%] -right-40 size-[38rem]`} style={{ background: glass.glowB }} />
+      <div className={`${blob} top-[62%] -left-24 size-[30rem]`} style={{ background: glass.glowA }} />
+      <div className={`${blob} -right-24 bottom-0 size-[28rem]`} style={{ background: glass.glowB }} />
+    </div>
+  )
+}
+
 function HeroArt({ demo }: { demo: Demo }) {
   const Icon = demo.icon
   return (
     <div
+      data-part="art"
       aria-hidden="true"
-      className="relative grid aspect-[4/3] place-items-center overflow-hidden rounded-3xl bg-[var(--d-primary)]"
+      className={`relative grid aspect-[4/3] place-items-center overflow-hidden rounded-3xl ${
+        demo.glass ? 'border border-[var(--d-line)] bg-[var(--d-surface)]' : 'bg-[var(--d-primary)]'
+      }`}
     >
       <div
         className="absolute inset-0 opacity-15"
@@ -180,7 +205,10 @@ function HeroArt({ demo }: { demo: Demo }) {
           backgroundSize: '22px 22px',
         }}
       />
-      <Icon className="relative size-32 text-[var(--d-on-primary)]" strokeWidth={1.25} />
+      <Icon
+        className={`relative size-32 ${demo.glass ? 'text-[var(--d-cta)]' : 'text-[var(--d-on-primary)]'}`}
+        strokeWidth={1.25}
+      />
       <span className="absolute bottom-4 left-4 rounded-full bg-black/35 px-3 py-1 text-xs font-medium text-white">
         Your shop photo goes here
       </span>
@@ -190,22 +218,23 @@ function HeroArt({ demo }: { demo: Demo }) {
 
 function DemoHero({ demo }: { demo: Demo }) {
   const badge = (
-    <span className="inline-block rounded-full border border-[var(--d-line)] bg-[var(--d-surface)] px-4 py-1.5 text-sm font-semibold">
+    <span data-part="badge" className="inline-block rounded-full border border-[var(--d-line)] bg-[var(--d-surface)] px-4 py-1.5 text-sm font-semibold">
       {demo.badge}
     </span>
   )
   const text = (center: boolean) => (
     <div className={center ? 'mx-auto max-w-3xl text-center' : ''}>
       {badge}
-      <h1 className="mt-5 text-4xl leading-[1.1] font-bold text-balance sm:text-5xl lg:text-6xl" style={hf(demo)}>
+      <h1 data-part="title" className="mt-5 text-4xl leading-[1.1] font-bold text-balance sm:text-5xl lg:text-6xl" style={hf(demo)}>
         {demo.headline}
       </h1>
-      <p className={`mt-5 text-lg text-[var(--d-muted)] sm:text-xl ${center ? 'mx-auto max-w-2xl' : 'max-w-xl'}`}>
+      <p data-part="lead" className={`mt-5 text-lg text-[var(--d-muted)] sm:text-xl ${center ? 'mx-auto max-w-2xl' : 'max-w-xl'}`}>
         {demo.subline}
       </p>
       <div className={`mt-8 flex flex-col gap-3 sm:flex-row ${center ? 'sm:justify-center' : ''}`}>
         <PrimaryButton demo={demo} />
         <a
+          data-part="btn-alt"
           href="#d-services"
           className="inline-flex min-h-12 items-center justify-center rounded-lg border-2 border-[var(--d-line)] px-6 font-semibold hover:border-[var(--d-primary)]"
         >
@@ -217,19 +246,19 @@ function DemoHero({ demo }: { demo: Demo }) {
 
   if (demo.layout === 'split') {
     return (
-      <section className="mx-auto grid max-w-6xl items-center gap-10 px-4 py-14 sm:px-6 md:py-20 lg:grid-cols-2 lg:px-8">
+      <section data-part="hero" className="mx-auto grid max-w-6xl items-center gap-10 px-4 py-14 sm:px-6 md:py-20 lg:grid-cols-2 lg:px-8">
         {text(false)}
         <HeroArt demo={demo} />
       </section>
     )
   }
   if (demo.layout === 'centered') {
-    return <section className="px-4 py-16 sm:px-6 md:py-24 lg:px-8">{text(true)}</section>
+    return <section data-part="hero" className="px-4 py-16 sm:px-6 md:py-24 lg:px-8">{text(true)}</section>
   }
   // banner: a strong full-width color band
   const Icon = demo.icon
   return (
-    <section className="relative overflow-hidden border-b border-[var(--d-line)] bg-[var(--d-surface)]">
+    <section data-part="hero" className="relative overflow-hidden border-b border-[var(--d-line)] bg-[var(--d-surface)]">
       <Icon
         aria-hidden="true"
         className="pointer-events-none absolute -right-10 -bottom-10 size-80 text-[var(--d-primary)] opacity-10"
@@ -250,9 +279,9 @@ function InfoStrip({ demo }: { demo: Demo }) {
   ]
   return (
     <section aria-label="Quick info" className="mx-auto max-w-6xl px-4 sm:px-6 lg:px-8">
-      <div className="-mt-px grid gap-px overflow-hidden rounded-2xl border border-[var(--d-line)] bg-[var(--d-line)] sm:grid-cols-3">
+      <div data-part="info" className="-mt-px grid gap-px overflow-hidden rounded-2xl border border-[var(--d-line)] bg-[var(--d-line)] sm:grid-cols-3">
         {items.map(({ icon: Icon, label, value }) => (
-          <div key={label} className="flex items-center gap-3 bg-[var(--d-surface)] p-5">
+          <div key={label} data-part="info-item" className="flex items-center gap-3 bg-[var(--d-surface)] p-5">
             <Icon className="size-6 shrink-0 text-[var(--d-primary)]" aria-hidden="true" />
             <div>
               <p className="text-sm text-[var(--d-muted)]">{label}</p>
@@ -267,19 +296,19 @@ function InfoStrip({ demo }: { demo: Demo }) {
 
 function Services({ demo }: { demo: Demo }) {
   return (
-    <section id="d-services" className="mx-auto max-w-6xl scroll-mt-4 px-4 py-16 sm:px-6 md:py-20 lg:px-8">
-      <h2 className="text-3xl font-bold sm:text-4xl" style={hf(demo)}>
+    <section id="d-services" data-part="services" className="mx-auto max-w-6xl scroll-mt-4 px-4 py-16 sm:px-6 md:py-20 lg:px-8">
+      <h2 data-part="heading" className="text-3xl font-bold sm:text-4xl" style={hf(demo)}>
         {demo.servicesTitle}
       </h2>
       <ul className="mt-8 grid gap-x-12 sm:grid-cols-2">
         {demo.services.map((s) => (
-          <li key={s.name} className="flex items-baseline gap-3 border-b border-[var(--d-line)] py-4">
+          <li key={s.name} data-part="service" className="flex items-baseline gap-3 border-b border-[var(--d-line)] py-4">
             <div className="min-w-0">
               <p className="font-semibold">{s.name}</p>
               {s.note && <p className="text-sm text-[var(--d-muted)]">{s.note}</p>}
             </div>
-            <span className="flex-1 border-b border-dotted border-[var(--d-line)]" aria-hidden="true" />
-            <span className="shrink-0 font-bold text-[var(--d-ink)] tabular-nums">{s.price}</span>
+            <span data-part="leader" className="flex-1 border-b border-dotted border-[var(--d-line)]" aria-hidden="true" />
+            <span data-part="price" className="shrink-0 font-bold text-[var(--d-ink)] tabular-nums">{s.price}</span>
           </li>
         ))}
       </ul>
@@ -289,22 +318,23 @@ function Services({ demo }: { demo: Demo }) {
 
 function Feature({ demo }: { demo: Demo }) {
   return (
-    <section className="bg-[var(--d-surface)] py-16 md:py-20">
+    <section data-part="feature" className="bg-[var(--d-surface)] py-16 md:py-20">
       <div className="mx-auto grid max-w-6xl items-center gap-8 px-4 sm:px-6 md:grid-cols-2 lg:px-8">
         <div>
-          <h2 className="text-3xl font-bold sm:text-4xl" style={hf(demo)}>
+          <h2 data-part="heading" className="text-3xl font-bold sm:text-4xl" style={hf(demo)}>
             {demo.feature.title}
           </h2>
-          <p className="mt-4 text-lg text-[var(--d-muted)]">{demo.feature.body}</p>
+          <p data-part="lead" className="mt-4 text-lg text-[var(--d-muted)]">{demo.feature.body}</p>
           <PrimaryButton demo={demo} className="mt-6" />
         </div>
         <ul className="space-y-3">
           {demo.feature.items.map((i) => (
             <li
               key={i}
+              data-part="chip"
               className="flex items-center gap-3 rounded-xl border border-[var(--d-line)] bg-[var(--d-bg)] p-4 font-semibold"
             >
-              <span className="grid size-8 shrink-0 place-items-center rounded-full bg-[var(--d-primary)] text-[var(--d-on-primary)]">
+              <span data-part="dot" className="grid size-8 shrink-0 place-items-center rounded-full bg-[var(--d-primary)] text-[var(--d-on-primary)]">
                 <Check className="size-4" aria-hidden="true" />
               </span>
               {i}
@@ -318,15 +348,15 @@ function Feature({ demo }: { demo: Demo }) {
 
 function Reviews({ demo }: { demo: Demo }) {
   return (
-    <section id="d-reviews" className="mx-auto max-w-6xl scroll-mt-4 px-4 py-16 sm:px-6 md:py-20 lg:px-8">
-      <h2 className="text-3xl font-bold sm:text-4xl" style={hf(demo)}>
+    <section id="d-reviews" data-part="reviews" className="mx-auto max-w-6xl scroll-mt-4 px-4 py-16 sm:px-6 md:py-20 lg:px-8">
+      <h2 data-part="heading" className="text-3xl font-bold sm:text-4xl" style={hf(demo)}>
         What customers say
       </h2>
       <p className="mt-2 text-sm text-[var(--d-muted)]">Sample reviews — on your site, these come from your real Google reviews.</p>
       <div className="mt-8 grid gap-6 md:grid-cols-2">
         {demo.reviews.map((r) => (
-          <figure key={r.name} className="rounded-2xl border border-[var(--d-line)] bg-[var(--d-surface)] p-6">
-            <div className="flex gap-0.5 text-[var(--d-primary)]" role="img" aria-label="5 out of 5 stars">
+          <figure key={r.name} data-part="card" className="rounded-2xl border border-[var(--d-line)] bg-[var(--d-surface)] p-6">
+            <div data-part="stars" className="flex gap-0.5 text-[var(--d-primary)]" role="img" aria-label="5 out of 5 stars">
               {Array.from({ length: 5 }, (_, i) => (
                 <Star key={i} className="size-5 fill-current" aria-hidden="true" />
               ))}
@@ -344,10 +374,10 @@ function Reviews({ demo }: { demo: Demo }) {
 function Visit({ demo }: { demo: Demo }) {
   const today = days[new Date().getDay()]
   return (
-    <section id="d-visit" className="scroll-mt-4 bg-[var(--d-surface)] py-16 md:py-20">
+    <section id="d-visit" data-part="visit" className="scroll-mt-4 bg-[var(--d-surface)] py-16 md:py-20">
       <div className="mx-auto grid max-w-6xl gap-10 px-4 sm:px-6 md:grid-cols-2 lg:px-8">
         <div>
-          <h2 className="text-3xl font-bold sm:text-4xl" style={hf(demo)}>
+          <h2 data-part="heading" className="text-3xl font-bold sm:text-4xl" style={hf(demo)}>
             Hours & location
           </h2>
           <table className="mt-6 w-full text-left">
@@ -356,6 +386,7 @@ function Visit({ demo }: { demo: Demo }) {
               {demo.hours.map(([d, h]) => (
                 <tr
                   key={d}
+                  data-part={d === today ? 'today' : undefined}
                   className={`border-b border-[var(--d-line)] ${d === today ? 'font-bold text-[var(--d-ink)]' : ''}`}
                 >
                   <th scope="row" className="py-3 font-[inherit]">
@@ -369,6 +400,7 @@ function Visit({ demo }: { demo: Demo }) {
         </div>
         <div className="flex flex-col">
           <div
+            data-part="map"
             className="relative grid min-h-64 flex-1 place-items-center overflow-hidden rounded-2xl border border-[var(--d-line)] bg-[var(--d-bg)]"
             role="img"
             aria-label={`Map showing ${demo.name} at ${demo.address}`}
@@ -387,6 +419,7 @@ function Visit({ demo }: { demo: Demo }) {
             </div>
           </div>
           <a
+            data-part="btn"
             href="#d-visit"
             className="mt-4 inline-flex min-h-12 items-center justify-center gap-2 rounded-lg bg-[var(--d-cta)] px-6 font-semibold text-[var(--d-on-cta)]"
           >
@@ -401,14 +434,16 @@ function Visit({ demo }: { demo: Demo }) {
 /** The "thumb bar" most local sites should have on phones. */
 function MobileActionBar({ demo }: { demo: Demo }) {
   return (
-    <div className="fixed inset-x-0 bottom-0 z-30 grid grid-cols-2 gap-2 border-t border-[var(--d-line)] bg-[var(--d-surface)] p-3 md:hidden">
+    <div data-part="mobile-bar" className="fixed inset-x-0 bottom-0 z-30 grid grid-cols-2 gap-2 border-t border-[var(--d-line)] bg-[var(--d-surface)] p-3 md:hidden">
       <a
+        data-part="btn"
         href={`tel:${demo.phone.replace(/\D/g, '')}`}
         className="inline-flex min-h-12 items-center justify-center gap-2 rounded-lg bg-[var(--d-cta)] font-semibold text-[var(--d-on-cta)]"
       >
         <Phone className="size-5" aria-hidden="true" /> Call
       </a>
       <a
+        data-part="btn-alt"
         href="#d-visit"
         className="inline-flex min-h-12 items-center justify-center gap-2 rounded-lg border-2 border-[var(--d-ink)] font-semibold text-[var(--d-ink)]"
       >
@@ -442,7 +477,7 @@ function NextSamples({ current }: { current: string }) {
           to="/#contact"
           className="mt-8 inline-flex min-h-12 items-center rounded-lg bg-accent px-6 font-heading font-semibold text-on-accent hover:bg-accent-hover"
         >
-          Get a sample site for your shop
+          Try a website like this free for {site.trialDays} days
         </Link>
       </div>
     </section>

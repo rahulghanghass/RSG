@@ -1,12 +1,16 @@
 import {
   ArrowRight,
+  CalendarCheck,
   Check,
   ChevronDown,
   Clock,
+  Gift,
+  Hammer,
   Handshake,
   MessageSquareText,
   Phone,
   Search,
+  ShieldCheck,
   Smartphone,
   Sparkles,
   Store,
@@ -46,6 +50,7 @@ export default function HomePage() {
       <SiteHeader />
       <main id="main">
         <Hero />
+        <TrialOffer />
         <Problem />
         <Examples />
         <HowItWorks />
@@ -73,18 +78,18 @@ function Hero() {
           </h1>
           <p className="mt-6 max-w-xl text-lg text-muted-foreground sm:text-xl">
             I build simple, good-looking websites for barber shops, laundromats, tailors, corner markets — every
-            kind of local shop. <strong className="text-foreground">See a sample of your own site before you decide.</strong>
+            kind of local shop. <strong className="text-foreground">Try your new website free for {site.trialDays} days. Nothing upfront.</strong>
           </p>
           <div className="mt-8 flex flex-col gap-3 sm:flex-row">
             <ButtonLink to="/#contact" variant="accent">
-              Get my sample site <ArrowRight className="size-5" aria-hidden="true" />
+              Start my free trial <ArrowRight className="size-5" aria-hidden="true" />
             </ButtonLink>
             <ButtonLink to="/#examples" variant="outline">
               See example sites
             </ButtonLink>
           </div>
           <ul className="mt-8 grid gap-2 text-foreground sm:grid-cols-3">
-            {['See it first', 'No tech talk', 'One person you can call'].map((t) => (
+            {[`Free for ${site.trialDays} days`, 'Nothing upfront', 'One person you can call'].map((t) => (
               <li key={t} className="flex items-center gap-2 font-medium">
                 <Check className="size-5 shrink-0 text-primary" aria-hidden="true" /> {t}
               </li>
@@ -97,6 +102,71 @@ function Hero() {
           <div className="absolute inset-6 rounded-full bg-secondary/25 blur-3xl" aria-hidden="true" />
           <PhonePreview demo={demos[1]} className="absolute top-8 left-0 hidden -rotate-6 sm:block" />
           <PhonePreview demo={demos[0]} className="relative z-10 rotate-3 sm:translate-x-16" />
+        </div>
+      </Container>
+    </section>
+  )
+}
+
+/* ---------- 1b. Free trial offer (right after the hero, so everyone sees it) ---------- */
+function TrialOffer() {
+  const points = [
+    {
+      icon: Hammer,
+      title: 'Built for your shop',
+      text: 'Your name, your services, your hours. A real, working website, not a blank template.',
+    },
+    {
+      icon: CalendarCheck,
+      title: `${site.trialDays} full days to try it`,
+      text: 'Share the link with customers, open it on your phone, show your family. Use it like it is already yours.',
+    },
+    {
+      icon: ShieldCheck,
+      title: 'Nothing upfront',
+      text: 'No deposit and nothing to pay to get started. Not the right fit? Just tell me. You will not owe a thing.',
+    },
+  ]
+  return (
+    <section id="free-trial" aria-labelledby="free-trial-title" className="bg-foreground py-16 text-white md:py-20">
+      <Container>
+        <div className="grid items-center gap-10 lg:grid-cols-[1.1fr_1fr]">
+          <div>
+            <p className="inline-flex items-center gap-2 rounded-full bg-white/10 px-4 py-1.5 text-sm font-semibold text-[#A7F3D0]">
+              <Gift className="size-4" aria-hidden="true" /> The {site.trialDays}-day free trial
+            </p>
+            <h2 id="free-trial-title" className="mt-5 text-3xl leading-tight font-bold sm:text-4xl lg:text-5xl">
+              Use your new website free for {site.trialDays} days. Pay nothing upfront.
+            </h2>
+            <p className="mt-5 max-w-xl text-lg text-white/85">
+              I build a working website for your business and hand it over. You try it for {site.trialDays} days,
+              risk-free. You only keep it if you love it.
+            </p>
+            <div className="mt-8 flex flex-col gap-3 sm:flex-row sm:items-center">
+              <ButtonLink to="/#contact" variant="accent">
+                Start my free {site.trialDays}-day trial <ArrowRight className="size-5" aria-hidden="true" />
+              </ButtonLink>
+              <a
+                href={phoneHref}
+                className="inline-flex min-h-12 items-center justify-center gap-2 rounded-lg border-2 border-white/40 px-6 font-semibold text-white transition-colors duration-200 hover:border-white hover:bg-white/10"
+              >
+                <Phone className="size-5" aria-hidden="true" /> Or call {site.phone}
+              </a>
+            </div>
+          </div>
+          <ul className="grid gap-4">
+            {points.map(({ icon: Icon, title, text }) => (
+              <li key={title} className="flex gap-4 rounded-2xl bg-white/[0.07] p-5 ring-1 ring-white/15">
+                <span className="grid size-12 shrink-0 place-items-center rounded-xl bg-secondary text-foreground">
+                  <Icon className="size-6" aria-hidden="true" />
+                </span>
+                <div>
+                  <h3 className="text-lg font-bold">{title}</h3>
+                  <p className="mt-1 text-white/80">{text}</p>
+                </div>
+              </li>
+            ))}
+          </ul>
         </div>
       </Container>
     </section>
@@ -144,7 +214,7 @@ function Examples() {
         <SectionHeading
           eyebrow="Example sites"
           title="Pick your kind of shop. See what your site could look like."
-          intro="Each one is a full working sample, built for a different kind of local business. Tap one and look at it on your phone — that's how your customers will see it."
+          intro="Each one is a full working sample in a completely different design style, built for a different kind of local business. Tap one and look at it on your phone — that's how your customers will see it."
         />
         <ul className="mt-12 grid gap-6 sm:grid-cols-2 lg:grid-cols-4">
           {demos.map((d) => {
@@ -155,7 +225,7 @@ function Examples() {
                   to={`/examples/${d.slug}`}
                   className="group flex h-full flex-col overflow-hidden rounded-2xl border border-border bg-card transition-shadow duration-200 hover:shadow-lg"
                 >
-                  <div className="flex h-32 flex-col justify-between p-4" style={{ background: d.theme.bg, color: d.theme.text }}>
+                  <div className="flex h-32 flex-col justify-between p-4" style={{ background: d.glass ? d.glass.base : d.theme.bg, color: d.theme.text }}>
                     <span
                       className="grid size-10 place-items-center rounded-lg"
                       style={{ background: d.theme.primary, color: d.theme.onPrimary }}
@@ -167,6 +237,9 @@ function Examples() {
                   <div className="flex flex-1 flex-col p-5">
                     <p className="font-heading text-sm font-semibold tracking-wide text-primary uppercase">{d.type}</p>
                     <p className="mt-2 flex-1 text-muted-foreground">{d.pitch}</p>
+                    <p className="mt-3 text-sm text-muted-foreground">
+                      Design style: <span className="font-semibold text-foreground">{d.styleLabel}</span>
+                    </p>
                     <span className="mt-4 inline-flex items-center gap-1 font-semibold text-primary group-hover:underline">
                       See this site <ArrowRight className="size-4 transition-transform duration-200 group-hover:translate-x-1" aria-hidden="true" />
                     </span>
@@ -206,13 +279,13 @@ const steps = [
     icon: MessageSquareText,
   },
   {
-    title: 'I build a sample',
-    text: 'In a few days you get a link to a real sample of your site, with your name, your services, your hours.',
+    title: 'I build your website',
+    text: 'In a few days you get a real, working website with your name, your services and your hours. Nothing to pay upfront.',
     icon: Sparkles,
   },
   {
-    title: 'You decide',
-    text: "Like it? We finish it and put it online. Don't like it? No pressure and no hard feelings.",
+    title: `Use it free for ${site.trialDays} days`,
+    text: "Share it, test it, show it off. Love it? It's yours to keep. Not the right fit? Walk away. No hard feelings.",
     icon: Handshake,
   },
 ]
@@ -223,7 +296,7 @@ function HowItWorks() {
       <Container>
         <SectionHeading
           eyebrow="How it works"
-          title="You see it before you decide."
+          title="Try it before you pay a thing."
           intro="No tech talk. You run your shop. I handle the website."
           center
         />
@@ -241,7 +314,7 @@ function HowItWorks() {
         </ol>
         <div className="mt-10 text-center">
           <ButtonLink to="/#contact" variant="accent">
-            Start with a sample site
+            Start my free trial
           </ButtonLink>
         </div>
       </Container>
@@ -357,9 +430,9 @@ function Contact() {
       <Container className="grid gap-10 lg:grid-cols-[1fr_1.4fr]">
         <div>
           <SectionHeading
-            eyebrow="Get your sample"
+            eyebrow={`Free ${site.trialDays}-day trial`}
             title="Let's see what your site could look like."
-            intro="Tell me a little about your business. I'll build a sample of your site and send you the link. No pressure."
+            intro={`Tell me a little about your business. I'll build your website and you can use it free for ${site.trialDays} days. Nothing to pay upfront.`}
           />
           <div className="mt-8 space-y-3">
             <p className="font-semibold">Rather talk? Call or text me:</p>
