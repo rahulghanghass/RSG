@@ -30,6 +30,7 @@ The site doesn't name a city or area anywhere.
 | How fast you reply | `site.ts` → `replyTime` |
 
 ### Optional
+- **Search box questions & answers ("Ask me about the business…"):** `src/content/faq.ts`. Add a question by copying one block and changing the words. `keywords` are other words people might type. Sample shop prices come from `src/content/demos.ts` automatically. A link like `rsg-enterprise.com/?ask=haircut` opens the search already filled in.
 - Any other wording on the home page: `src/pages/HomePage.tsx`. Every section is labeled.
 - The sample shops (names, prices, text): `src/content/demos.ts`.
 - When you land a real client, add their site to the examples. A real one beats any sample.

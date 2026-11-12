@@ -1,7 +1,8 @@
-import { House, Menu, Phone, X } from 'lucide-react'
+import { House, Menu, Phone, Search, X } from 'lucide-react'
 import { useState } from 'react'
 import { Link } from 'react-router-dom'
 import { phoneHref, site } from '../content/site'
+import { openSearch, SearchDialog } from './SiteSearch'
 import { ButtonLink, Container } from './ui'
 
 const links = [
@@ -25,6 +26,7 @@ export default function SiteHeader() {
   const [open, setOpen] = useState(false)
 
   return (
+    <>
     <header className="sticky top-0 z-40 border-b border-border bg-card/95 backdrop-blur">
       <Container className="flex h-16 items-center justify-between gap-4">
         <Logo />
@@ -39,12 +41,27 @@ export default function SiteHeader() {
               {l.label}
             </Link>
           ))}
-          <ButtonLink to="/#contact" variant="accent" className="ml-3 min-h-11 px-5 py-2">
+          <button
+            type="button"
+            onClick={() => openSearch()}
+            className="ml-2 inline-flex min-h-11 items-center gap-2 rounded-full border border-border px-4 font-medium text-muted-foreground transition-colors duration-200 hover:border-primary hover:text-foreground"
+          >
+            <Search className="size-4 text-primary" aria-hidden="true" /> Ask a question
+          </button>
+          <ButtonLink to="/#contact" variant="accent" className="ml-2 min-h-11 px-5 py-2">
             Get a sample site
           </ButtonLink>
         </nav>
 
         <div className="flex items-center gap-1 md:hidden">
+          <button
+            type="button"
+            onClick={() => openSearch()}
+            className="grid size-11 place-items-center rounded-lg text-primary hover:bg-background"
+            aria-label="Ask a question about the business"
+          >
+            <Search className="size-5" aria-hidden="true" />
+          </button>
           <a
             href={phoneHref}
             className="grid size-11 place-items-center rounded-lg text-primary hover:bg-background"
@@ -85,5 +102,7 @@ export default function SiteHeader() {
         </nav>
       )}
     </header>
+    <SearchDialog />
+    </>
   )
 }

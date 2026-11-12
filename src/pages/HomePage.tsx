@@ -16,11 +16,13 @@ import {
 import { useEffect } from 'react'
 import { Link } from 'react-router-dom'
 import ContactForm from '../components/ContactForm'
+import { SearchBar } from '../components/SiteSearch'
 import PhonePreview from '../components/PhonePreview'
 import SiteFooter from '../components/SiteFooter'
 import SiteHeader from '../components/SiteHeader'
 import { ButtonLink, Container, SectionHeading } from '../components/ui'
 import { demos, moreBusinessTypes } from '../content/demos'
+import { pageFaqs } from '../content/faq'
 import { phoneHref, site, smsHref } from '../content/site'
 
 /* ---------------------------------------------------------------
@@ -88,6 +90,7 @@ function Hero() {
               </li>
             ))}
           </ul>
+          <SearchBar hint="Got a question? Skip the scrolling." className="mt-8 max-w-xl" />
         </div>
 
         <div className="relative mx-auto flex h-[30rem] w-full max-w-md items-center justify-center">
@@ -322,57 +325,23 @@ function About() {
 }
 
 /* ---------- 7. FAQ ---------- */
-const faqs: { q: string; a: string }[] = [
-  {
-    q: 'I already have a Facebook page and a Google listing. Do I really need a website?',
-    a: "Those are great, and I'll link them all together. But a website is the one place you control: your services, your photos, your hours, no ads from other shops next to yours. It also helps you show up higher on Google.",
-  },
-  {
-    q: "I'm not good with computers. Is that a problem?",
-    a: "Not at all. You don't have to touch anything technical. You tell me what you want, and I do the rest. When something needs changing later, just text me.",
-  },
-  {
-    q: "What if I don't like the sample?",
-    a: "Then we stop there, no pressure. I only want to build something you're proud to show customers.",
-  },
-  {
-    q: 'How long does it take?',
-    a: "You'll see your sample within a few days. Most sites are finished and online in 1 to 3 weeks, depending on how many pages you need.",
-  },
-  {
-    q: 'Who keeps the site running after it goes live?',
-    a: 'I do. I keep it online, safe, and up to date, and I make small changes like new hours or photos whenever you need them.',
-  },
-  {
-    q: 'Who owns the website?',
-    a: 'You do. Your web address is registered in your name, and if you ever want to move on, I hand everything over.',
-  },
-  {
-    q: 'Can my site be in Spanish or another language?',
-    a: 'Yes. I can build your site in English plus a second language, so more of your customers can read it.',
-  },
-  {
-    q: 'What do you need from me?',
-    a: 'About 15 minutes to talk, your logo if you have one, and a few photos of your shop and your work. No photos? I can take some when I stop by.',
-  },
-]
-
 function Faq() {
   return (
     <section id="faq" className="py-16 md:py-24">
       <Container className="max-w-3xl">
         <SectionHeading eyebrow="Questions" title="Things shop owners usually ask me" center />
-        <div className="mt-10 divide-y divide-border rounded-2xl border border-border bg-card">
-          {faqs.map((f) => (
-            <details key={f.q} className="group px-6">
+        <SearchBar className="mx-auto mt-8 max-w-xl" />
+        <div className="mt-8 divide-y divide-border rounded-2xl border border-border bg-card">
+          {pageFaqs.map((f) => (
+            <details key={f.id} className="group px-6">
               <summary className="flex min-h-16 list-none items-center justify-between gap-4 py-4 font-heading text-lg font-semibold [&::-webkit-details-marker]:hidden">
-                {f.q}
+                {f.question}
                 <ChevronDown
                   className="size-5 shrink-0 text-primary transition-transform duration-200 group-open:rotate-180"
                   aria-hidden="true"
                 />
               </summary>
-              <p className="pb-5 text-muted-foreground">{f.a}</p>
+              <p className="pb-5 text-muted-foreground">{f.answer}</p>
             </details>
           ))}
         </div>
