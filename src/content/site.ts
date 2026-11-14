@@ -30,7 +30,7 @@ export const site = {
   // Contact form key from https://web3forms.com. Enter info@rsgnexus.com
   // there, copy the "Access Key" they email you, and paste it between the quotes.
   // Until then, the form opens the visitor's email app instead.
-  formAccessKey: "4d53d4c5-4882-422b-aee2-24e37b8bf322",
+  formAccessKey: "e2a01543-2d6a-4d64-865a-fa14347f0351",
 } as const
 
 /** Digits-only phone for tap-to-call / text links. */
