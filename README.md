@@ -15,9 +15,9 @@ Open these files in VS Code. Only change the words **inside the quotes**.
 
 | What | Current value | Where to change it |
 |---|---|---|
-| Business name | RSG Enterprise | `src/content/site.ts` → `businessName` (and the `<title>` line in `index.html`) |
+| Business name | RSG Nexus | `src/content/site.ts` → `businessName` (and the `<title>` line in `index.html`) |
 | Phone number | (443) 584-6062 | `src/content/site.ts` → `phone` |
-| Email | info@rsg-enterprise.com | `src/content/site.ts` → `email` |
+| Email | info@rsgnexus.com | `src/content/site.ts` → `email` |
 | Contact form key | Web3Forms key | `src/content/site.ts` → `formAccessKey` |
 
 The site doesn't name a city or area anywhere.
@@ -30,7 +30,7 @@ The site doesn't name a city or area anywhere.
 | How fast you reply | `site.ts` → `replyTime` |
 
 ### Optional
-- **Search box questions & answers ("Ask me about the business…"):** `src/content/faq.ts`. Add a question by copying one block and changing the words. `keywords` are other words people might type. Sample shop prices come from `src/content/demos.ts` automatically. A link like `rsg-enterprise.com/?ask=haircut` opens the search already filled in.
+- **Search box questions & answers ("Ask me about the business…"):** `src/content/faq.ts`. Add a question by copying one block and changing the words. `keywords` are other words people might type. Sample shop prices come from `src/content/demos.ts` automatically. A link like `rsgnexus.com/?ask=haircut` opens the search already filled in.
 - Any other wording on the home page: `src/pages/HomePage.tsx`. Every section is labeled.
 - The sample shops (names, prices, text): `src/content/demos.ts`.
 - When you land a real client, add their site to the examples. A real one beats any sample.
@@ -60,12 +60,12 @@ The code lives at https://github.com/rahulghanghass/RSG.
    - **Build command:** `npm run build`
    - **Build output directory:** `dist`
 3. Click **Save and Deploy**. Your site is live at an address like `rsg.pages.dev`.
-4. **Your own web address:** open the project → **Custom domains → Set up a custom domain** → type `rsg-enterprise.com`, then repeat for `www.rsg-enterprise.com`. If the domain is already in your Cloudflare account, it's set up for you. Don't touch your email ("MX") records, so `info@rsg-enterprise.com` keeps working.
+4. **Your own web address:** open the project → **Custom domains → Set up a custom domain** → type `rsgnexus.com`, then repeat for `www.rsgnexus.com`. If the domain is already in your Cloudflare account, it's set up for you. Don't touch your email ("MX") records, so `info@rsgnexus.com` keeps working.
 
 **Updating later:** every change pushed to GitHub goes live by itself in about a minute.
 
 ### Turn on the contact form (5 minutes)
-1. Go to **https://web3forms.com**, enter `info@rsg-enterprise.com`, and get your free **Access Key** by email.
+1. Go to **https://web3forms.com**, enter `info@rsgnexus.com`, and get your free **Access Key** by email.
 2. Paste it into `src/content/site.ts` → `formAccessKey: "paste-key-here"`, then push to GitHub.
 3. Send yourself a test message from the live site.
 

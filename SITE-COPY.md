@@ -1,11 +1,11 @@
 # Site copy (for pasting into any website builder)
 
-This is every word on the RSG Enterprise home page. The sample-site text (8 shops) is in `src/content/demos.ts`, written as plain sentences in quotes.
+This is every word on the RSG Nexus home page. The sample-site text (8 shops) is in `src/content/demos.ts`, written as plain sentences in quotes.
 
 ---
 
 ## Top bar
-RSG Enterprise · Examples · How it works · Questions · Ask a question (search) · **Try free for 5 days** (button)
+RSG Nexus · Examples · How it works · Questions · Ask a question (search) · **Try free for 5 days** (button)
 
 ## Hero
 *Small label:* Websites for local businesses
@@ -120,8 +120,8 @@ Tell me a little about your business. I'll build your website and you can use it
 Form fields: Your name · Business name · Phone · Email · What kind of business? Anything you'd like on your site? (optional)
 Button: **Send — start my free 5-day trial**. *Nothing to pay upfront. I'll reply same day.*
 
-Rather talk? Call or text me: (443) 584-6062 · Or email info@rsg-enterprise.com
+Rather talk? Call or text me: (443) 584-6062 · Or email info@rsgnexus.com
 
 ## Footer
-RSG Enterprise: Websites for the local shops that keep neighborhoods running.
-© [current year, filled in automatically] RSG Enterprise. The example sites show made-up businesses.
+RSG Nexus: Websites for the local shops that keep neighborhoods running.
+© [current year, filled in automatically] RSG Nexus. The example sites show made-up businesses.

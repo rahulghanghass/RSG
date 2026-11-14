@@ -34,7 +34,7 @@ export function SearchDialog() {
     }
     window.addEventListener(EVENT, open)
     window.addEventListener('keydown', onKey)
-    // A link like rsg-enterprise.com/?ask=haircut opens the search with that question
+    // A link like rsgnexus.com/?ask=haircut opens the search with that question
     const ask = new URLSearchParams(window.location.search).get('ask')
     if (ask !== null) openSearch(ask)
     return () => {
