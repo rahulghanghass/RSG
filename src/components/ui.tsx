@@ -2,12 +2,13 @@ import type { ComponentProps, ReactNode } from 'react'
 import { Link } from 'react-router-dom'
 
 const base =
-  'inline-flex min-h-12 items-center justify-center gap-2 rounded-lg px-6 py-3 font-heading text-base font-semibold transition-colors duration-200 focus-visible:outline-offset-2'
+  'inline-flex min-h-12 items-center justify-center gap-2 rounded-lg px-5 py-3 font-heading text-base font-medium transition-[background-color,border-color,color,transform] duration-150 ease-out active:scale-[0.98] focus-visible:outline-offset-2'
 
 const variants = {
   primary: 'bg-primary text-on-primary hover:bg-primary-hover',
   accent: 'bg-accent text-on-accent hover:bg-accent-hover',
-  outline: 'border-2 border-primary text-primary hover:bg-background',
+  outline: 'border border-input bg-card text-foreground hover:border-foreground',
+  inverse: 'bg-background text-foreground hover:bg-muted', // for dark sections
 }
 
 type Variant = keyof typeof variants
@@ -52,9 +53,9 @@ export function SectionHeading({
 }) {
   return (
     <div className={`max-w-2xl ${center ? 'mx-auto text-center' : ''}`}>
-      {eyebrow && <p className="mb-3 font-heading text-sm font-semibold tracking-wide text-primary uppercase">{eyebrow}</p>}
-      <h2 className="text-3xl leading-tight font-bold sm:text-4xl">{title}</h2>
-      {intro && <p className="mt-4 text-lg text-muted-foreground">{intro}</p>}
+      {eyebrow && <p className="mb-4 text-sm text-muted-foreground">{eyebrow}</p>}
+      <h2 className="text-4xl leading-[1.08] sm:text-5xl">{title}</h2>
+      {intro && <p className="mt-5 text-lg text-muted-foreground">{intro}</p>}
     </div>
   )
 }

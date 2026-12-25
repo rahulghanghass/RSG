@@ -54,13 +54,13 @@ export function SearchDialog() {
       aria-label="Search questions about the business"
       onClose={() => (document.documentElement.style.overflow = '')}
       onClick={(e) => e.target === dialog.current && close()}
-      className="m-0 h-dvh max-h-none w-full max-w-none bg-card p-0 text-foreground backdrop:bg-foreground/60 backdrop:backdrop-blur-sm sm:mx-auto sm:mt-[8vh] sm:h-fit sm:max-h-[80vh] sm:max-w-2xl sm:rounded-2xl sm:shadow-2xl"
+      className="m-0 h-dvh max-h-none w-full max-w-none bg-card p-0 text-foreground backdrop:bg-foreground/50 sm:mx-auto sm:mt-[8vh] sm:h-fit sm:max-h-[80vh] sm:max-w-2xl sm:rounded-2xl sm:shadow-[0_8px_24px_rgba(31,27,22,0.12)]"
     >
       <div className="flex h-full max-h-[inherit] flex-col">
         {/* Search field */}
         <div className="flex items-center gap-2 border-b border-border p-3 sm:p-4">
-          <label className="flex min-h-12 flex-1 items-center gap-3 rounded-xl border-2 border-input bg-card px-4 focus-within:border-primary">
-            <Search className="size-5 shrink-0 text-primary" aria-hidden="true" />
+          <label className="flex min-h-12 flex-1 items-center gap-3 rounded-lg border border-input bg-card px-4 focus-within:border-foreground">
+            <Search className="size-[18px] shrink-0 text-muted-foreground" strokeWidth={1.75} aria-hidden="true" />
             <span className="sr-only">Ask a question about the business</span>
             <input
               ref={input}
@@ -90,7 +90,7 @@ export function SearchDialog() {
           <button
             type="button"
             onClick={close}
-            className="min-h-12 rounded-lg px-3 font-semibold text-primary hover:bg-background"
+            className="min-h-12 rounded-lg px-3 font-medium text-muted-foreground hover:text-foreground"
           >
             Close
           </button>
@@ -126,20 +126,20 @@ export function SearchDialog() {
           {typed && results.length === 0 && (
             <div>
               <div className="rounded-xl bg-muted p-5">
-                <p className="font-heading text-lg font-semibold">I don't have a ready answer for that one.</p>
+                <p className="text-lg font-medium">I don't have a ready answer for that one</p>
                 <p className="mt-1 text-muted-foreground">
                   Ask me directly. I reply {site.replyTime}.
                 </p>
                 <div className="mt-4 flex flex-col gap-2 sm:flex-row">
                   <a
                     href={phoneHref}
-                    className="inline-flex min-h-11 items-center justify-center gap-2 rounded-lg bg-primary px-4 font-semibold text-on-primary hover:bg-primary-hover"
+                    className="inline-flex min-h-11 items-center justify-center gap-2 rounded-lg bg-primary px-4 font-medium text-on-primary hover:bg-primary-hover"
                   >
                     <Phone className="size-4" aria-hidden="true" /> Call {site.phone}
                   </a>
                   <a
                     href={smsHref}
-                    className="inline-flex min-h-11 items-center justify-center gap-2 rounded-lg border-2 border-primary px-4 font-semibold text-primary hover:bg-card"
+                    className="inline-flex min-h-11 items-center justify-center gap-2 rounded-lg border border-input bg-card px-4 font-medium text-foreground hover:border-foreground"
                   >
                     <MessageSquareText className="size-4" aria-hidden="true" /> Send a text
                   </a>
@@ -157,15 +157,16 @@ export function SearchDialog() {
 function Answer({ faq, onNavigate }: { faq: Faq; onNavigate: () => void }) {
   return (
     <article className="rounded-xl border border-border p-4">
-      <h3 className="font-heading text-base font-semibold sm:text-lg">{faq.question}</h3>
+      <h3 className="text-base sm:text-lg">{faq.question}</h3>
       {faq.priceList ? (
         <ul className="mt-2 grid gap-x-6 gap-y-1 text-muted-foreground sm:grid-cols-2">
           {faq.answer.split(' · ').map((line) => {
             const i = line.indexOf(': ')
             return (
-              <li key={line} className="flex justify-between gap-3 border-b border-dotted border-border py-1">
+              <li key={line} className="flex gap-2 py-1">
                 <span>{line.slice(0, i)}</span>
-                <span className="shrink-0 font-semibold text-foreground">{line.slice(i + 2)}</span>
+                <span aria-hidden="true" className="mb-1.5 min-w-4 flex-1 self-end border-b border-dotted border-input" />
+                <span className="shrink-0 font-medium text-foreground tabular-nums">{line.slice(i + 2)}</span>
               </li>
             )
           })}
@@ -177,7 +178,7 @@ function Answer({ faq, onNavigate }: { faq: Faq; onNavigate: () => void }) {
         <Link
           to={faq.link.to}
           onClick={onNavigate}
-          className="mt-3 inline-flex min-h-11 items-center gap-1 font-semibold text-primary hover:underline"
+          className="mt-3 inline-flex min-h-11 items-center gap-1 font-medium text-primary hover:underline"
         >
           {faq.link.label} <ArrowRight className="size-4" aria-hidden="true" />
         </Link>
@@ -199,14 +200,14 @@ function Suggestions({
 }) {
   return (
     <div className={className}>
-      <p className="mb-2 font-heading text-sm font-semibold tracking-wide text-primary uppercase">{title}</p>
+      <p className="mb-3 text-sm text-muted-foreground">{title}</p>
       <ul className="flex flex-wrap gap-2">
         {items.map((f) => (
           <li key={f.id}>
             <button
               type="button"
               onClick={() => onPick(f.question)}
-              className="min-h-11 rounded-full bg-muted px-4 py-2 text-left text-sm font-medium transition-colors duration-200 hover:bg-border"
+              className="min-h-11 rounded-lg border border-border bg-background px-3 py-2 text-left text-sm transition-colors duration-150 hover:border-input"
             >
               {f.question}
             </button>
@@ -222,16 +223,16 @@ export function SearchBar({ hint, className = '' }: { hint?: string; className?:
   const examples = ['How does the free trial work?', 'Haircut price', 'How long does it take?']
   return (
     <div className={className}>
-      {hint && <p className="mb-2 font-semibold text-foreground">{hint}</p>}
+      {hint && <p className="mb-2 font-medium text-foreground">{hint}</p>}
       <button
         type="button"
         onClick={() => openSearch()}
-        className="flex min-h-14 w-full items-center gap-3 rounded-xl border-2 border-input bg-card px-4 text-left shadow-sm transition-colors duration-200 hover:border-primary"
+        className="flex min-h-14 w-full items-center gap-3 rounded-lg border border-input bg-background px-4 text-left transition-colors duration-150 hover:border-foreground"
         aria-label="Ask me about the business: open search"
       >
-        <Search className="size-5 shrink-0 text-primary" aria-hidden="true" />
+        <Search className="size-[18px] shrink-0 text-muted-foreground" strokeWidth={1.75} aria-hidden="true" />
         <span className="flex-1 text-lg text-muted-foreground">{SEARCH_PLACEHOLDER}</span>
-        <kbd className="hidden rounded border border-border px-2 py-0.5 text-xs text-muted-foreground sm:inline">/</kbd>
+        <kbd className="hidden rounded border border-border bg-card px-1.5 font-mono text-xs text-muted-foreground sm:inline">/</kbd>
       </button>
       <p className="mt-1 flex flex-wrap items-center gap-x-1 text-sm text-muted-foreground">
         Try:
@@ -240,7 +241,7 @@ export function SearchBar({ hint, className = '' }: { hint?: string; className?:
             <button
               type="button"
               onClick={() => openSearch(q)}
-              className="inline-flex min-h-11 items-center font-medium text-primary underline-offset-2 hover:underline"
+              className="inline-flex min-h-11 items-center text-foreground underline decoration-input underline-offset-4 hover:decoration-foreground"
             >
               {q}
             </button>

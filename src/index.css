@@ -2,31 +2,34 @@
 @import "./demo-styles.css";
 
 /*
- * Design tokens — from UI UX Pro Max (design-system/local-web-studio/MASTER.md).
- * Change: primary (#059669 -> #047857) and accent (#EA580C -> #C2410C) are one
- * shade darker than the skill's suggestion so white button text passes 4.5:1.
- * The sample sites use their own skill palettes: see design-system/.../pages/examples.md.
+ * Design tokens. Direction (unslop pass): neighborly, plainspoken, handmade;
+ * the world is a main-street storefront, so warm paper neutrals and one
+ * awning-green accent. Token names are unchanged so every component follows.
+ * White on primary is 7.9:1. The sample sites keep their own palettes.
  */
 @theme {
-  --font-heading: "Poppins", ui-sans-serif, system-ui, sans-serif;
-  --font-body: "Open Sans", ui-sans-serif, system-ui, sans-serif;
+  --font-display: "Instrument Serif", ui-serif, Georgia, serif;
+  --font-heading: "Instrument Sans", ui-sans-serif, system-ui, sans-serif;
+  --font-body: "Instrument Sans", ui-sans-serif, system-ui, sans-serif;
 
-  --color-primary: #047857;
-  --color-primary-hover: #065f46;
+  --color-primary: #1f5a3d;
+  --color-primary-hover: #17472f;
   --color-on-primary: #ffffff;
-  --color-secondary: #10b981;
-  --color-accent: #c2410c;
-  --color-accent-hover: #9a3412;
+  --color-secondary: #a9cdb6;
+  --color-accent: #1f5a3d;
+  --color-accent-hover: #17472f;
   --color-on-accent: #ffffff;
-  --color-background: #ecfdf5;
-  --color-foreground: #064e3b;
-  --color-card: #ffffff;
-  --color-muted: #e8f1f3;
-  --color-muted-foreground: #475569;
-  --color-border: #a7f3d0;
-  --color-input: #6b8f80;
+  --color-background: #f7f4ee;
+  --color-foreground: #1f1b16;
+  --color-card: #fdfbf7;
+  --color-muted: #efe9df;
+  --color-muted-foreground: #5e554a;
+  --color-border: rgb(31 27 22 / 0.1);
+  --color-input: #8a8072;
   --color-destructive: #dc2626;
-  --color-ring: #059669;
+  --color-ring: #1f5a3d;
+
+  --ease-out: cubic-bezier(0.22, 1, 0.36, 1);
 }
 
 @layer base {
@@ -46,17 +49,24 @@
     }
   }
   body {
-    @apply bg-card font-body text-base leading-relaxed text-foreground antialiased;
+    @apply bg-background font-body text-base leading-relaxed text-foreground antialiased;
   }
   h1,
-  h2,
+  h2 {
+    @apply font-display font-normal text-balance;
+    letter-spacing: -0.01em;
+  }
   h3,
   h4 {
-    @apply font-heading text-balance;
+    @apply font-heading font-medium text-balance;
   }
   :focus-visible {
     outline: 3px solid var(--color-ring);
     outline-offset: 2px;
+  }
+  /* The green ring disappears on the dark ink bands (trial offer, sample banner) */
+  .bg-foreground :focus-visible {
+    outline-color: var(--color-background);
   }
   button,
   summary,

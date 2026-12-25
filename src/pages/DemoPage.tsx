@@ -104,7 +104,7 @@ function SampleBanner({ demo }: { demo: Demo }) {
           </Link>
           <Link
             to="/#contact"
-            className="inline-flex min-h-11 items-center rounded-lg bg-accent px-4 text-sm font-semibold text-on-accent hover:bg-accent-hover"
+            className="inline-flex min-h-11 items-center rounded-lg bg-background px-4 text-sm font-semibold text-foreground hover:bg-muted"
           >
             Try one free for {site.trialDays} days
           </Link>

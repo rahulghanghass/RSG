@@ -11,10 +11,10 @@ export default function PhonePreview({ demo, className = '' }: { demo: Demo; cla
   return (
     <div
       aria-hidden="true"
-      className={`w-60 shrink-0 rounded-[2.2rem] border-[7px] border-slate-900 bg-slate-900 shadow-2xl ${className}`}
+      className={`w-56 shrink-0 rounded-[2.2rem] border-[7px] border-[#1f1b16] bg-[#1f1b16] shadow-[0_8px_24px_rgba(31,27,22,0.12)] ${className}`}
     >
       <div className="overflow-hidden rounded-[1.7rem]" style={{ background: t.bg, color: t.text }}>
-        <div className="mx-auto mt-2 h-1.5 w-16 rounded-full bg-slate-900/80" />
+        <div className="mx-auto mt-2 h-1.5 w-16 rounded-full bg-[#1f1b16]/80" />
         <div className="flex items-center gap-1.5 px-4 pt-3 pb-2 text-[11px] font-bold" style={heading}>
           <Icon className="size-3.5" style={{ color: t.primary }} />
           {demo.name}
@@ -49,10 +49,11 @@ export default function PhonePreview({ demo, className = '' }: { demo: Demo; cla
             {demo.servicesTitle}
           </p>
           {demo.services.slice(0, 4).map((s) => (
-            <div key={s.name} className="mt-1.5 flex justify-between gap-2 text-[9px]">
+            <div key={s.name} className="mt-1.5 flex gap-1 text-[9px]">
               <span className="truncate" style={{ color: t.muted }}>
                 {s.name}
               </span>
+              <span className="mb-[3px] min-w-3 flex-1 self-end border-b border-dotted" style={{ borderColor: t.muted }} />
               <span className="font-semibold">{s.price}</span>
             </div>
           ))}

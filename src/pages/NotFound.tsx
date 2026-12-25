@@ -7,8 +7,8 @@ export default function NotFound() {
     <>
       <SiteHeader />
       <main>
-        <Container className="py-24 text-center">
-          <h1 className="text-4xl font-bold">Page not found</h1>
+        <Container className="py-24">
+          <h1 className="text-5xl">Page not found</h1>
           <p className="mt-4 text-lg text-muted-foreground">That page doesn't exist. Let's get you back.</p>
           <ButtonLink to="/" className="mt-8">
             Go to the home page

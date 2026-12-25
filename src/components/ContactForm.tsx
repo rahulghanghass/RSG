@@ -5,7 +5,7 @@ import { phoneHref, site } from '../content/site'
 type Status = 'idle' | 'sending' | 'sent' | 'error'
 
 const field =
-  'mt-1.5 block w-full rounded-lg border border-input bg-card px-4 py-3 text-base text-foreground placeholder:text-muted-foreground focus:border-primary'
+  'mt-2 block w-full rounded-lg border border-input bg-background px-4 py-3 text-base font-normal text-foreground placeholder:text-muted-foreground focus:border-foreground'
 
 /**
  * Sends messages to your email through Web3Forms (works on Cloudflare Pages).
@@ -58,12 +58,12 @@ export default function ContactForm() {
 
   if (status === 'sent') {
     return (
-      <div role="status" className="rounded-2xl border border-border bg-card p-8 text-center">
-        <CircleCheck className="mx-auto size-12 text-primary" aria-hidden="true" />
-        <h3 className="mt-4 text-2xl font-bold">Got it — thank you!</h3>
+      <div role="status" className="rounded-2xl border border-border bg-card p-8">
+        <CircleCheck className="size-6 text-primary" strokeWidth={1.75} aria-hidden="true" />
+        <h3 className="mt-4 text-2xl">Got it, thank you</h3>
         <p className="mt-2 text-muted-foreground">
           I'll get back to you {site.replyTime}. If it's urgent, call or text me at{' '}
-          <a href={phoneHref} className="font-semibold text-primary underline">
+          <a href={phoneHref} className="font-medium text-primary underline underline-offset-2">
             {site.phone}
           </a>
           .
@@ -73,27 +73,27 @@ export default function ContactForm() {
   }
 
   return (
-    <form onSubmit={handleSubmit} className="rounded-2xl border border-border bg-card p-6 shadow-sm sm:p-8">
+    <form onSubmit={handleSubmit} className="rounded-2xl border border-border bg-card p-6 sm:p-8">
       <input type="checkbox" name="botcheck" tabIndex={-1} autoComplete="off" className="hidden" aria-hidden="true" />
 
       <div className="grid gap-5 sm:grid-cols-2">
-        <label className="block font-medium">
+        <label className="block text-sm font-medium">
           Your name
           <input name="name" required autoComplete="name" className={field} />
         </label>
-        <label className="block font-medium">
+        <label className="block text-sm font-medium">
           Business name
           <input name="business" required autoComplete="organization" className={field} />
         </label>
-        <label className="block font-medium">
+        <label className="block text-sm font-medium">
           Phone
           <input name="phone" type="tel" autoComplete="tel" inputMode="tel" className={field} />
         </label>
-        <label className="block font-medium">
+        <label className="block text-sm font-medium">
           Email
           <input name="email" type="email" required autoComplete="email" className={field} />
         </label>
-        <label className="block font-medium sm:col-span-2">
+        <label className="block text-sm font-medium sm:col-span-2">
           What kind of business? Anything you'd like on your site?{' '}
           <span className="font-normal text-muted-foreground">(optional)</span>
           <textarea
@@ -106,7 +106,7 @@ export default function ContactForm() {
       </div>
 
       {status === 'error' && (
-        <p role="alert" className="mt-5 rounded-lg bg-red-50 p-4 text-red-800">
+        <p role="alert" className="mt-5 rounded-lg border border-red-200 bg-red-50 p-4 text-red-800">
           Sorry, that didn't send. Please call or text me at{' '}
           <a href={phoneHref} className="font-semibold underline">
             {site.phone}
@@ -122,10 +122,10 @@ export default function ContactForm() {
       <button
         type="submit"
         disabled={status === 'sending'}
-        className="mt-6 inline-flex min-h-12 w-full items-center justify-center gap-2 rounded-lg bg-accent px-6 py-3 font-heading text-base font-semibold text-on-accent transition-colors duration-200 hover:bg-accent-hover disabled:opacity-70 sm:w-auto"
+        className="mt-6 inline-flex min-h-12 w-full items-center justify-center gap-2 rounded-lg bg-accent px-5 py-3 text-base font-medium text-on-accent transition-[background-color,transform] duration-150 ease-out hover:bg-accent-hover active:scale-[0.98] disabled:opacity-70 sm:w-auto"
       >
         {status === 'sending' && <LoaderCircle className="size-5 animate-spin" aria-hidden="true" />}
-        {status === 'sending' ? 'Sending…' : `Send — start my free ${site.trialDays}-day trial`}
+        {status === 'sending' ? 'Sending…' : `Send and start my free ${site.trialDays}-day trial`}
       </button>
       <p className="mt-3 text-sm text-muted-foreground">
         Nothing to pay upfront. I'll reply {site.replyTime}.
